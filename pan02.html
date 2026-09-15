@@ -108,7 +108,7 @@
         }
         .search-input:focus { border-color: var(--teal-bright); }
 
-        /* 痛點膠囊快捷篩選按鈕 (Chips) */
+        /* 快捷分類膠囊 (Chips) */
         .chip-bar {
             display: flex;
             gap: 8px;
@@ -147,7 +147,7 @@
             justify-content: space-between;
         }
 
-        /* 手機卡片清單 (Card List) */
+        /* 手機卡片清單 */
         .card-list { display: flex; flex-direction: column; gap: 10px; }
         
         .item-card {
@@ -162,7 +162,7 @@
         .item-card:active { transform: scale(0.98); background: var(--card-hover); }
 
         .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-        .part-no { font-size: 1.05rem; font-weight: bold; color: #38bdf8; }
+        .part-no { font-size: 1.05rem; font-weight: bold; color: #38bdf8; letter-spacing: 0.5px; }
         .part-name { font-size: 0.95rem; font-weight: 600; color: #f8fafc; margin-bottom: 8px; line-height: 1.3; }
         
         .card-stats {
@@ -185,7 +185,7 @@
         .badge-green { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
         .badge-purple { background: #4c1d95; color: #ddd6fe; border: 1px solid #8b5cf6; }
 
-        /* 手機底部彈出抽屜 (Bottom Sheet Modal) */
+        /* 底部彈出抽屜 (Bottom Sheet Modal) */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -273,7 +273,7 @@
         <div class="live-dot">● 雲端同步中</div>
     </div>
 
-    <!-- 頂部點擊展開說明書 -->
+    <!-- 說明書 -->
     <div class="manual-container">
         <div class="manual-header" onclick="toggleManual()">
             <span>📖 系統操作與功能說明書</span>
@@ -281,31 +281,30 @@
         </div>
         <div class="manual-body" id="manual-body">
             <div class="manual-section">
-                <div class="manual-title">💡 快捷分類按鈕 (Chips) 功能：</div>
+                <div class="manual-title">💡 快捷分類按鈕功能：</div>
                 <ul class="manual-list">
-                    <li><b>全域檢索</b>：顯示雲端試算表內的所有在庫與監控零件。</li>
-                    <li><b>🚨 嚴重缺料</b>：快速篩選需要立即補貨或已低於安全水位的急件。</li>
-                    <li><b>🧊 呆滯風險</b>：列出週轉過慢、高積壓金額的資金風險零件。</li>
-                    <li><b>⭐ 指定重點</b>：精準調閱自訂重點追蹤與專案採購零件。</li>
+                    <li><b>全域檢索</b>：顯示 Top100 爆款與自訂重點追蹤共 150 項核心料號。</li>
+                    <li><b>🚨 嚴重缺料</b>：即時篩選庫存小於安全緩衝的緊急品項。</li>
+                    <li><b>🧊 呆滯風險</b>：列出診斷為呆滯風險的零件品項。</li>
+                    <li><b>⭐ 指定重點</b>：精準過濾 50 項自訂重點追蹤料號。</li>
                 </ul>
             </div>
             <div class="manual-section">
                 <div class="manual-title">🔍 搜尋與卡片互動：</div>
                 <ul class="manual-list">
-                    <li>可在搜尋欄直接輸入<b>料號、名稱或儲位</b>進行即時動態比對。</li>
-                    <li>點擊任意零件卡片，可開啟底部的<b>詳細數據面板</b>。</li>
-                    <li>面板右上角設有 <b>📋 複製狀態</b> 按鈕，點擊即可一鍵複製通報文字。</li>
+                    <li>可直接在搜尋欄輸入<b>料號、品名或儲位</b>即時搜尋。</li>
+                    <li>點擊零件卡片開啟底部面板，並可點擊右上角<b>一鍵複製狀態</b>發送群組。</li>
                 </ul>
             </div>
         </div>
     </div>
 
-    <!-- 頂部即時快查搜尋欄 -->
+    <!-- 搜尋框 -->
     <div class="search-container">
         <input type="text" id="mobile-search" class="search-input" placeholder="🔍 快速輸入料號、名稱或儲位..." oninput="onSearchInput()">
     </div>
 
-    <!-- 痛點快切膠囊 (Chips) -->
+    <!-- 快捷標籤膠囊 (Chips) -->
     <div class="chip-bar">
         <div class="chip active" id="chip-all" onclick="filterCategory('all')">全域檢索</div>
         <div class="chip chip-red" id="chip-alert" onclick="filterCategory('alert')">🚨 嚴重缺料</div>
@@ -318,12 +317,12 @@
         <span id="item-count-label">共 -- 筆</span>
     </div>
 
-    <!-- 主卡片清單區域 -->
+    <!-- 卡片列表 -->
     <div class="card-list" id="card-list">
         <div style="text-align:center; padding:40px; color:var(--text-muted);">🔄 雲端數據連線中...</div>
     </div>
 
-    <!-- 底部彈出抽屜 (Modal) -->
+    <!-- 底部詳情抽屜 (Modal) -->
     <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-handle"></div>
@@ -340,34 +339,24 @@
 
             <div id="modal-badge-container" style="margin-bottom: 15px;"></div>
 
+            <div class="detail-row"><span class="detail-label">零件來源類別</span><span class="detail-val" id="m-category" style="color:#2dd4bf;">--</span></div>
             <div class="detail-row"><span class="detail-label">實體儲位 / 層架</span><span class="detail-val" id="m-bin">--</span></div>
             <div class="detail-row"><span class="detail-label">預估可用庫存</span><span class="detail-val" id="m-avail" style="color:#38bdf8;">--</span></div>
             <div class="detail-row"><span class="detail-label">日均銷量 (近60日)</span><span class="detail-val" id="m-daily">--</span></div>
             <div class="detail-row"><span class="detail-label">叫貨等待期預計消耗 (7天)</span><span class="detail-val" id="m-lead-consume">--</span></div>
-            <div class="detail-row"><span class="detail-label">當前安全緩衝個數</span><span class="detail-val" id="m-buffer">--</span></div>
+            <div class="detail-row"><span class="detail-label">安全緩衝個數</span><span class="detail-val" id="m-buffer">--</span></div>
             <div class="detail-row"><span class="detail-label">建議採購數量 (Auto)</span><span class="detail-val" id="m-order-qty" style="color:#34d399;">--</span></div>
-            
-            <div id="deadstock-section" style="display:none; margin-top:15px; background:rgba(76,29,149,0.3); padding:10px; border-radius:8px; border:1px solid #8b5cf6;">
-                <div class="detail-row" style="border:none;"><span class="detail-label" style="color:#ddd6fe;">近3個月總銷量</span><span class="detail-val" id="m-sales-3m">--</span></div>
-                <div class="detail-row" style="border:none;"><span class="detail-label" style="color:#ddd6fe;">呆滯診斷建議水位</span><span class="detail-val" id="m-audit-buffer" style="color:#fde047;">--</span></div>
-            </div>
 
             <button class="close-btn" onclick="closeModalDirect()">關閉視窗</button>
         </div>
     </div>
 
     <script>
-        const baseUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVHk7ld9Lwi23Kg1zeUm2JjtJDMpH5HxtLpwEVtywEEZVDQW1qvXidPcY3DmQ9c_3as-_J5yU-ekmK/pub?output=csv";
-        
-        const csvUrls = {
-            dash: `${baseUrl}&sheet=Dashboard`,
-            custom: `${baseUrl}&sheet=Custom_Watchlist`
-        };
+        const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVHk7ld9Lwi23Kg1zeUm2JjtJDMpH5HxtLpwEVtywEEZVDQW1qvXidPcY3DmQ9c_3as-_J5yU-ekmK/pub?output=csv";
 
-        let rawDashData = [];
-        let rawCustomData = [];
+        let allPartsData = [];
         let currentCategory = 'all';
-        let currentActiveRow = null;
+        let currentActiveItem = null;
 
         function toggleManual() {
             const body = document.getElementById('manual-body');
@@ -395,19 +384,65 @@
             }).filter(row => row.some(cell => cell !== ''));
         }
 
+        // 清洗浮點數料號 (將 9801728380.0 還原為 9801728380)
+        function cleanPartNo(val) {
+            if (!val) return "";
+            let s = String(val).trim();
+            if (s.endsWith('.0')) {
+                s = s.substring(0, s.length - 2);
+            }
+            return s;
+        }
+
         async function initMobileData() {
             try {
-                const [resDash, resCustom] = await Promise.all([
-                    fetch(csvUrls.dash).then(r => r.text()),
-                    fetch(csvUrls.custom).then(r => r.text())
-                ]);
+                const res = await fetch(csvUrl).then(r => r.text());
+                const rawRows = parseCSV(res);
 
-                rawDashData = parseCSV(resDash);
-                rawCustomData = parseCSV(resCustom);
+                // 定位標題列 (找出包含「特定料號」的第 19 列)
+                let headerRowIdx = -1;
+                for (let i = 0; i < Math.min(30, rawRows.length); i++) {
+                    if (rawRows[i].some(c => c.includes("特定料號"))) {
+                        headerRowIdx = i;
+                        break;
+                    }
+                }
+
+                if (headerRowIdx === -1) headerRowIdx = 18;
+
+                allPartsData = [];
+                for (let i = headerRowIdx + 1; i < rawRows.length; i++) {
+                    let r = rawRows[i];
+                    let pCategory = r[1] || "";
+                    let pNo = cleanPartNo(r[2]);
+                    let pName = r[3] || "未命名零件";
+                    let pBin = r[4] || "未設定";
+                    let p60Sales = r[5] || "0";
+                    let pDaily = r[6] || "0";
+                    let pAvail = r[7] || "0";
+                    let pBuffer = r[8] || "5";
+                    let pOrderQty = r[9] || "0";
+                    let pStatus = r[10] || "🟢 庫存正常";
+
+                    if (!pNo || pNo === "0" || pNo === "--") continue;
+
+                    allPartsData.push({
+                        category: pCategory,
+                        no: pNo,
+                        name: pName,
+                        bin: pBin,
+                        sales60: p60Sales,
+                        daily: parseFloat(pDaily || 0).toFixed(1),
+                        avail: parseFloat(pAvail || 0).toFixed(0),
+                        buffer: parseFloat(pBuffer || 0).toFixed(0),
+                        orderQty: parseFloat(pOrderQty || 0).toFixed(0),
+                        status: pStatus
+                    });
+                }
 
                 filterCategory('all');
             } catch (err) {
-                document.getElementById('card-list').innerHTML = '<div style="text-align:center; padding:30px; color:#ef4444;">❌ 雲端連線失敗，請檢查網路或試算表共用權限。</div>';
+                document.getElementById('card-list').innerHTML = '<div style="text-align:center; padding:30px; color:#ef4444;">❌ 雲端連線失敗，請檢查網路。</div>';
             }
         }
 
@@ -425,46 +460,31 @@
 
         function onSearchInput() { renderMobileCards(); }
 
-        // 清洗料號（去除自動轉浮點數時多餘的 .0）
-        function cleanPartNo(val) {
-            if (!val) return "--";
-            let str = String(val).trim();
-            if (str.endsWith('.0')) {
-                str = str.substring(0, str.length - 2);
-            }
-            return str;
-        }
-
         function renderMobileCards() {
             const query = document.getElementById('mobile-search').value.toLowerCase();
             const listContainer = document.getElementById('card-list');
             listContainer.innerHTML = '';
 
-            let sourceRows = (currentCategory === 'stagnant' || currentCategory === 'focus') ? rawCustomData : rawDashData;
-            
-            let headerIdx = -1;
-            for (let i = 0; i < Math.min(25, sourceRows.length); i++) {
-                if (sourceRows[i].some(c => c.includes("特定料號") || c.includes("料號"))) {
-                    headerIdx = i; break;
+            let filtered = allPartsData.filter(item => {
+                // 搜尋比對 (料號、名稱、儲位)
+                if (query) {
+                    let match = item.no.toLowerCase().includes(query) ||
+                                item.name.toLowerCase().includes(query) ||
+                                item.bin.toLowerCase().includes(query);
+                    if (!match) return false;
                 }
-            }
 
-            let dataRows = headerIdx !== -1 ? sourceRows.slice(headerIdx + 1) : sourceRows;
-            let filtered = [];
-
-            dataRows.forEach(row => {
-                let rowText = row.join(' ').toLowerCase();
-                let pNo = cleanPartNo(row[1] || row[2]);
-                if (pNo === "--" || pNo === "" || pNo === "0") return;
-
-                if (query && !rowText.includes(query)) return;
-
-                let statusText = row.join(' ');
-                if (currentCategory === 'alert' && !statusText.includes("嚴重缺料") && !statusText.includes("建議備貨")) return;
-                if (currentCategory === 'stagnant' && !statusText.includes("呆滯風險") && !statusText.includes("消耗過慢")) return;
-                if (currentCategory === 'focus' && !statusText.includes("指定重點") && !statusText.includes("重點") && !statusText.includes("專案")) return;
-
-                filtered.push(row);
+                // 膠囊篩選
+                if (currentCategory === 'alert') {
+                    return item.status.includes("嚴重缺料") || item.status.includes("建議備貨");
+                }
+                if (currentCategory === 'stagnant') {
+                    return item.status.includes("呆滯") || item.status.includes("過慢");
+                }
+                if (currentCategory === 'focus') {
+                    return item.category.includes("自訂") || item.category.includes("重點");
+                }
+                return true;
             });
 
             document.getElementById('current-mode-label').innerText = 
@@ -479,120 +499,74 @@
                 return;
             }
 
-            filtered.forEach(row => {
-                let pNo = cleanPartNo(row[1] || row[2]);
-                let pName = row[2] || row[3] || "未命名零件";
-                if (pName.includes("0") && pName.length > 8 && !isNaN(pName)) {
-                    pName = row[3] || "未命名零件";
-                }
-                
-                let pBin = row[3] || row[4] || "未設定";
-                let pDaily = row[6] || row[5] || "0";
-                let pAvail = row[10] || row[7] || row[6] || "0";
-                let pOrderQty = row[12] || row[9] || row[8] || "0";
-                let pStatus = row[11] || row[10] || row[15] || "🟢 庫存正常";
-
+            filtered.forEach(item => {
                 let badgeHtml = '<span class="badge badge-green">🟢 庫存正常</span>';
-                if (pStatus.includes("嚴重缺料")) badgeHtml = '<span class="badge badge-red">🚨 嚴重缺料</span>';
-                else if (pStatus.includes("建議備貨")) badgeHtml = '<span class="badge badge-yellow">⚠️ 建議備貨</span>';
-                else if (pStatus.includes("呆滯風險")) badgeHtml = '<span class="badge badge-purple">🧊 呆滯風險</span>';
-                else if (pStatus.includes("消耗過慢")) badgeHtml = '<span class="badge badge-yellow">📉 消耗過慢</span>';
-                else if (pStatus.includes("指定重點") || pStatus.includes("重點")) badgeHtml = '<span class="badge badge-yellow">⭐ 指定重點</span>';
+                if (item.status.includes("嚴重缺料")) badgeHtml = '<span class="badge badge-red">🚨 嚴重缺料</span>';
+                else if (item.status.includes("建議備貨")) badgeHtml = '<span class="badge badge-yellow">⚠️ 建議備貨</span>';
+                else if (item.status.includes("呆滯")) badgeHtml = '<span class="badge badge-purple">🧊 呆滯風險</span>';
 
                 let card = document.createElement('div');
                 card.className = 'item-card';
-                card.onclick = () => openModal(row);
+                card.onclick = () => openModal(item);
                 card.innerHTML = `
                     <div class="card-top">
-                        <span class="part-no">${pNo}</span>
+                        <span class="part-no">${item.no}</span>
                         ${badgeHtml}
                     </div>
-                    <div class="part-name">${pName}</div>
-                    <div style="font-size:0.78rem; color:var(--text-muted);">儲位：${pBin}</div>
+                    <div class="part-name">${item.name}</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                        <span>儲位：${item.bin}</span>
+                        <span style="color:#2dd4bf;">${item.category}</span>
+                    </div>
                     <div class="card-stats">
-                        <div class="stat-box"><span class="stat-label">預估可用</span><span class="stat-val" style="color:#38bdf8;">${pAvail}</span></div>
-                        <div class="stat-box"><span class="stat-label">日均銷量</span><span class="stat-val">${pDaily}</span></div>
-                        <div class="stat-box"><span class="stat-label">建議採購</span><span class="stat-val" style="color:#34d399;">${pOrderQty}</span></div>
+                        <div class="stat-box"><span class="stat-label">預估可用</span><span class="stat-val" style="color:#38bdf8;">${item.avail}</span></div>
+                        <div class="stat-box"><span class="stat-label">日均銷量</span><span class="stat-val">${item.daily}</span></div>
+                        <div class="stat-box"><span class="stat-label">建議採購</span><span class="stat-val" style="color:#34d399;">${item.orderQty}</span></div>
                     </div>
                 `;
                 listContainer.appendChild(card);
             });
         }
 
-        function openModal(row) {
-            currentActiveRow = row;
-            let pNo = cleanPartNo(row[1] || row[2]);
-            let pName = row[2] || row[3] || "未命名零件";
-            if (pName.includes("0") && pName.length > 8 && !isNaN(pName)) {
-                pName = row[3] || "未命名零件";
-            }
-            
-            let pBin = row[3] || row[4] || "未設定";
-            let pDaily = row[6] || row[5] || "0";
-            let pAvail = row[10] || row[7] || row[6] || "0";
-            let pBuffer = row[9] || row[8] || row[7] || "5";
-            let pOrderQty = row[12] || row[9] || row[8] || "0";
-            let pStatus = row[11] || row[10] || row[15] || "🟢 庫存正常";
+        function openModal(item) {
+            currentActiveItem = item;
 
             const copyBtn = document.getElementById('copy-status-btn');
             copyBtn.className = 'copy-btn';
             copyBtn.innerHTML = '<span>📋 複製狀態</span>';
 
-            document.getElementById('modal-part-no').innerText = pNo;
-            document.getElementById('modal-part-name').innerText = pName;
-            document.getElementById('m-bin').innerText = pBin;
-            document.getElementById('m-avail').innerText = `${pAvail} 個`;
-            document.getElementById('m-daily').innerText = `${pDaily} 個/天`;
-            document.getElementById('m-lead-consume').innerText = `約 ${(parseFloat(pDaily || 0)*7).toFixed(1)} 個`;
-            document.getElementById('m-buffer').innerText = `${pBuffer} 個`;
-            document.getElementById('m-order-qty').innerText = `${pOrderQty} 個`;
+            document.getElementById('modal-part-no').innerText = item.no;
+            document.getElementById('modal-part-name').innerText = item.name;
+            document.getElementById('m-category').innerText = item.category;
+            document.getElementById('m-bin').innerText = item.bin;
+            document.getElementById('m-avail').innerText = `${item.avail} 個`;
+            document.getElementById('m-daily').innerText = `${item.daily} 個/天`;
+            document.getElementById('m-lead-consume').innerText = `約 ${(parseFloat(item.daily)*7).toFixed(1)} 個`;
+            document.getElementById('m-buffer').innerText = `${item.buffer} 個`;
+            document.getElementById('m-order-qty').innerText = `${item.orderQty} 個`;
 
             let badgeHtml = '<span class="badge badge-green">🟢 庫存正常</span>';
-            if (pStatus.includes("嚴重缺料")) badgeHtml = '<span class="badge badge-red">🚨 嚴重缺料</span>';
-            else if (pStatus.includes("建議備貨")) badgeHtml = '<span class="badge badge-yellow">⚠️ 建議備貨</span>';
-            else if (pStatus.includes("呆滯風險")) badgeHtml = '<span class="badge badge-purple">🧊 呆滯風險</span>';
-            else if (pStatus.includes("指定重點") || pStatus.includes("重點")) badgeHtml = '<span class="badge badge-yellow">⭐ 指定重點</span>';
+            if (item.status.includes("嚴重缺料")) badgeHtml = '<span class="badge badge-red">🚨 嚴重缺料</span>';
+            else if (item.status.includes("建議備貨")) badgeHtml = '<span class="badge badge-yellow">⚠️ 建議備貨</span>';
+            else if (item.status.includes("呆滯")) badgeHtml = '<span class="badge badge-purple">🧊 呆滯風險</span>';
 
             document.getElementById('modal-badge-container').innerHTML = badgeHtml;
-
-            let deadSection = document.getElementById('deadstock-section');
-            if (row.length >= 15) {
-                deadSection.style.display = 'block';
-                document.getElementById('m-sales-3m').innerText = `${row[13] || 0} 個`;
-                document.getElementById('m-audit-buffer').innerText = `${row[16] || 0} 個`;
-            } else {
-                deadSection.style.display = 'none';
-            }
-
             document.getElementById('detail-modal').classList.add('active');
         }
 
         function copyCurrentStatus() {
-            if (!currentActiveRow) return;
-
-            let pNo = cleanPartNo(currentActiveRow[1] || currentActiveRow[2]);
-            let pName = currentActiveRow[2] || currentActiveRow[3] || "未命名零件";
-            if (pName.includes("0") && pName.length > 8 && !isNaN(pName)) {
-                pName = currentActiveRow[3] || "未命名零件";
-            }
-            
-            let pBin = currentActiveRow[3] || currentActiveRow[4] || "未設定";
-            let pDaily = currentActiveRow[6] || currentActiveRow[5] || "0";
-            let pAvail = currentActiveRow[10] || currentActiveRow[7] || currentActiveRow[6] || "0";
-            let pBuffer = currentActiveRow[9] || currentActiveRow[8] || currentActiveRow[7] || "5";
-            let pOrderQty = currentActiveRow[12] || currentActiveRow[9] || currentActiveRow[8] || "0";
-            let pStatus = currentActiveRow[11] || currentActiveRow[10] || currentActiveRow[15] || "🟢 庫存正常";
+            if (!currentActiveItem) return;
 
             let copyText = `【板橋星聯汽車 — 零件狀態通報】\n` +
-                           `零件料號：${pNo}\n` +
-                           `零件名稱：${pName}\n` +
-                           `實體儲位：${pBin}\n` +
-                           `當前狀態：${pStatus}\n` +
+                           `零件料號：${currentActiveItem.no}\n` +
+                           `零件名稱：${currentActiveItem.name}\n` +
+                           `實體儲位：${currentActiveItem.bin}\n` +
+                           `當前狀態：${currentActiveItem.status}\n` +
                            `------------------------\n` +
-                           `可用庫存：${pAvail} 個\n` +
-                           `日均銷量：${pDaily} 個/天\n` +
-                           `安全緩衝：${pBuffer} 個\n` +
-                           `建議採購：${pOrderQty} 個`;
+                           `可用庫存：${currentActiveItem.avail} 個\n` +
+                           `日均銷量：${currentActiveItem.daily} 個/天\n` +
+                           `安全緩衝：${currentActiveItem.buffer} 個\n` +
+                           `建議採購：${currentActiveItem.orderQty} 個`;
 
             navigator.clipboard.writeText(copyText).then(() => {
                 const copyBtn = document.getElementById('copy-status-btn');
