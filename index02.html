@@ -830,6 +830,10 @@
             font-variant-numeric: tabular-nums;
         }
 
+        tbody tr {
+            cursor: pointer;
+        }
+
         tbody tr.row-critical td {
             background-color: rgba(239, 68, 68, 0.065);
         }
@@ -843,7 +847,7 @@
         }
 
         tbody tr:hover td {
-            background-color: rgba(34, 211, 238, 0.06);
+            background-color: rgba(34, 211, 238, 0.075);
         }
 
         /* 單列複製 LINE 按鈕 */
@@ -915,6 +919,204 @@
             padding: 50px;
             color: var(--muted);
             font-size: 0.9rem;
+        }
+
+        /* 零件詳情燈箱彈窗 (.modal-backdrop / .modal) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 15, 0.78);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(180deg, #131c2e 0%, var(--card) 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(34, 211, 238, 0.12);
+            animation: modalPop 0.16s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-part-no {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--cyan);
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .modal-part-name {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .modal-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .modal-close-btn {
+            background: var(--card-inner);
+            border: 1px solid var(--border-light);
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .modal-close-btn:hover {
+            color: #ffffff;
+            border-color: var(--cyan);
+            background: #1e293b;
+        }
+
+        .modal-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .modal-kpi-item {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 12px;
+        }
+
+        .modal-kpi-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .modal-kpi-val {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .modal-extra-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 12px;
+            background: rgba(10, 14, 23, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 11px 13px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+        }
+
+        .modal-extra-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dashed rgba(45, 58, 79, 0.55);
+            padding-bottom: 5px;
+        }
+
+        .modal-extra-row span {
+            color: var(--muted);
+        }
+
+        .modal-extra-row strong {
+            color: var(--text);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        .modal-line-box {
+            background: var(--bg);
+            border: 1px solid var(--border-light);
+            border-radius: 11px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+
+        .modal-line-label {
+            font-size: 0.74rem;
+            color: var(--cyan);
+            font-weight: 700;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-line-pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Microsoft JhengHei", monospace;
+            font-size: 0.81rem;
+            line-height: 1.62;
+            color: #e5e7eb;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0;
+        }
+
+        .modal-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 9px;
+        }
+
+        @media (max-width: 600px) {
+            .modal-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .modal-extra-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* 浮動 Toast 提示（對標 index30） */
@@ -1128,7 +1330,7 @@
                         <span class="section-title">即時缺料與補貨預警速報</span>
                         <span class="pill pill-danger" id="alert-critical-pill">嚴重缺料 0 項</span>
                         <span class="pill pill-amber" id="alert-restock-pill">建議備貨 0 項</span>
-                        <span class="section-hint">（點擊任一卡片可直接鎖定下方明細，或直接點按鈕複製 LINE 通知）</span>
+                        <span class="section-hint">（點擊任一卡片或下方表格列可開啟詳情燈箱，或直接複製 LINE 通知）</span>
                     </div>
                     <div class="section-actions">
                         <button type="button" class="action-btn btn-sm" id="toggle-all-alerts-btn" style="display: none;" onclick="toggleAllAlerts()">展開全部預警</button>
@@ -1215,6 +1417,59 @@
         </div>
     </div>
 
+    <!-- 零件詳情燈箱彈窗 -->
+    <div id="part-modal-backdrop" class="modal-backdrop" onclick="handleModalBackdropClick(event)" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-part-name">
+            <div class="modal-header">
+                <div style="min-width: 0; flex: 1;">
+                    <div class="modal-part-no">
+                        <span id="modal-part-no">—</span>
+                        <span id="modal-status-badges" style="display:inline-flex; gap:6px; flex-wrap:wrap;"></span>
+                    </div>
+                    <div class="modal-part-name" id="modal-part-name">—</div>
+                    <div class="modal-meta-row" id="modal-meta-row"></div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closePartModal()" aria-label="關閉燈箱">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-kpi-grid" id="modal-kpi-grid"></div>
+            <div class="modal-extra-grid" id="modal-extra-grid"></div>
+
+            <div class="modal-line-box">
+                <div class="modal-line-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    LINE 零件狀態通報預覽（可直接貼上群組）
+                </div>
+                <pre class="modal-line-pre" id="modal-line-preview"></pre>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="action-btn btn-cyan" onclick="lockModalPartInTable()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    在表中定位此料號
+                </button>
+                <button type="button" class="action-btn btn-emerald" onclick="copyModalLineMessage()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    一鍵複製 LINE 通報訊息
+                </button>
+                <button type="button" class="action-btn" onclick="closePartModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 複製成功 Toast 提示 -->
     <div id="toast" class="toast" role="status" aria-live="polite">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1245,6 +1500,7 @@
         let currentStatusFilter = 'ALL';
         let selectedAlertIdx = null;
         let showAllAlerts = false;
+        let activeModalRow = null;
         let toastTimer = null;
 
         function parseCSV(text) {
@@ -1281,6 +1537,77 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function hasLeadingEmoji(text) {
+            return /^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text);
+        }
+
+        function formatStatusWithEmoji(text) {
+            const t = cleanCell(text);
+            if (!t) return '—';
+            if (hasLeadingEmoji(t)) return t;
+            if (t.includes("嚴重缺料")) return `🚨 ${t}`;
+            if (t.includes("建議備貨")) return `⚠️ ${t}`;
+            if (t.includes("呆滯風險")) return `🧊 ${t}`;
+            if (t.includes("庫存正常") || t.includes("已達成") || t.includes("週轉正常")) return `🟢 ${t}`;
+            if (t.includes("未達成")) return `❌ ${t}`;
+            return t;
+        }
+
+        function formatWithUnit(rawVal, unit, fallbackVal) {
+            let v = cleanCell(rawVal);
+            if (v === '' && fallbackVal !== undefined) {
+                v = String(fallbackVal);
+            }
+            if (v === '') return '—';
+            if (v.includes(unit)) return v;
+            return `${v} ${unit}`;
+        }
+
+        // 智慧偵測真正的欄位標題行（避免誤抓「自訂重點料號」等單格分區標題列）
+        function findHeaderRowIndex(data) {
+            const headerKeywords = [
+                'NO.', '料號', 'PART NO', '零件名稱', 'DESCRIPTION',
+                '儲位', '貨架', 'BIN', '分類', '標籤', 'TAG',
+                '銷量', '消耗', '庫存', '借出', '待修', '緩衝',
+                '可用庫存', '預警', '狀態', '建議採購', '呆滯', '月份'
+            ];
+            let bestIdx = 0;
+            let bestScore = -1;
+
+            for (let i = 0; i < Math.min(15, data.length); i++) {
+                const cells = data[i].map(cleanCell);
+                const nonEmpty = cells.filter(c => c !== '');
+                if (nonEmpty.length < 4) continue;
+
+                const looksLikeDataRow = nonEmpty.some(c =>
+                    c.includes('庫存正常') || c.includes('嚴重缺料') || c.includes('建議備貨') || c.includes('呆滯風險') || c.includes('週轉正常')
+                );
+                if (looksLikeDataRow) continue;
+
+                let kwMatches = 0;
+                nonEmpty.forEach(c => {
+                    const upper = c.toUpperCase();
+                    if (headerKeywords.some(k => upper.includes(k))) kwMatches++;
+                });
+
+                const score = kwMatches * 10 + nonEmpty.length;
+                if (kwMatches >= 3 && score > bestScore) {
+                    bestScore = score;
+                    bestIdx = i;
+                }
+            }
+
+            if (bestScore === -1) {
+                for (let i = 0; i < Math.min(10, data.length); i++) {
+                    const rowStr = data[i].join(' ');
+                    if (rowStr.includes("NO.") || rowStr.includes("料號") || rowStr.includes("零件名稱") || rowStr.includes("月份")) {
+                        return i;
+                    }
+                }
+            }
+            return bestIdx;
+        }
+
         function getRowStatus(row) {
             const joined = row.map(cleanCell).join(' ');
             if (joined.includes("嚴重缺料") || joined.includes("未達成")) return 'CRITICAL';
@@ -1295,35 +1622,94 @@
             const findIdx = (patterns, excludePatterns = []) => {
                 for (let i = 0; i < cleaned.length; i++) {
                     const h = cleaned[i];
-                    if (excludePatterns.some(ex => h.includes(ex))) continue;
-                    if (patterns.some(p => h.includes(p))) return i;
+                    const upper = h.toUpperCase();
+                    if (excludePatterns.some(ex => h.includes(ex) || upper.includes(ex.toUpperCase()))) continue;
+                    if (patterns.some(p => h.includes(p) || upper.includes(p.toUpperCase()))) return i;
                 }
                 return -1;
             };
 
+            const availStock = findIdx(['實際可用庫存', '可用庫存']);
+            const sysStock = findIdx(['系統總庫存', '系統庫存', '現有庫存', '目前庫存', '庫存數', '庫存量', '庫存'], ['安全', '狀態', '天數', '診斷', '呆滯', '可用']);
+
             return {
-                partNo: findIdx(['料號', '零件編號', '件號', '編號']),
-                partName: findIdx(['零件名稱', '品名', '名稱', '品項']),
-                location: findIdx(['儲位', '庫位', '位置']),
-                status: findIdx(['狀態', '診斷', '警示', '燈號', '結果']),
-                stock: findIdx(['現有庫存', '目前庫存', '庫存數', '庫存量', '庫存'], ['安全', '狀態', '天數', '診斷', '呆滯']),
-                forecast: findIdx(['預估', '預測', '月均', '日均', '銷量', '消耗', '用量', '需求']),
-                orderQty: findIdx(['建議採購', '建議叫貨', '叫貨', '補貨', '採購量', '缺口', '下單']),
-                safety: findIdx(['安全', '緩衝', '水位'])
+                partNo: findIdx(['特定料號', '零件料號', '料號', 'PART NO', '零件編號', '件號']),
+                partName: findIdx(['零件名稱', 'DESCRIPTION', '品名', '名稱', '品項']),
+                location: findIdx(['儲位', '貨架', 'BIN', '庫位', '位置']),
+                tag: findIdx(['分類標籤', '分類', '標籤', 'TAG']),
+                sales60: findIdx(['60 日', '60日', '總銷量']),
+                dailySales: findIdx(['預估日消耗', '日均銷量', '日消耗', '日均', '每日']),
+                sysStock: sysStock,
+                availStock: availStock !== -1 ? availStock : sysStock,
+                borrowed: findIdx(['借出', '待修']),
+                safety: findIdx(['安全緩衝', '緩衝基數', '緩衝', '安全庫存', '安全']),
+                status: findIdx(['採購預警狀態', '預警狀態', '採購狀態', '當前狀態', '狀態'], ['呆滯']),
+                stagnant: findIdx(['呆滯診斷', '呆滯狀態', '呆滯']),
+                orderQty: findIdx(['建議採購', '建議叫貨', '採購數量', '叫貨', '補貨', '缺口', '下單'])
             };
         }
 
-        function getRowStatusText(row, colMap) {
-            if (colMap.status !== -1 && cleanCell(row[colMap.status])) {
-                return cleanCell(row[colMap.status]);
-            }
-            for (const cell of row) {
-                const c = cleanCell(cell);
-                if (c.includes("嚴重缺料") || c.includes("建議備貨") || c.includes("呆滯風險") || c.includes("庫存正常") || c.includes("週轉正常") || c.includes("已達成") || c.includes("未達成")) {
-                    return c;
+        function extractPartInfo(row) {
+            const colMap = detectColumns(currentHeaders);
+
+            const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : cleanCell(row[1] || row[0] || '');
+            const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[2] || '');
+            const location = colMap.location !== -1 ? cleanCell(row[colMap.location]) : '';
+            const tag = colMap.tag !== -1 ? cleanCell(row[colMap.tag]) : '';
+
+            let statusRaw = colMap.status !== -1 ? cleanCell(row[colMap.status]) : '';
+            if (!statusRaw) {
+                for (const cell of row) {
+                    const c = cleanCell(cell);
+                    if (c.includes("嚴重缺料") || c.includes("建議備貨") || c.includes("庫存正常") || c.includes("週轉正常") || c.includes("已達成") || c.includes("未達成")) {
+                        statusRaw = c;
+                        break;
+                    }
                 }
             }
-            return '—';
+
+            let stagnantRaw = colMap.stagnant !== -1 ? cleanCell(row[colMap.stagnant]) : '';
+            if (!stagnantRaw) {
+                for (const cell of row) {
+                    const c = cleanCell(cell);
+                    if (c.includes("呆滯風險")) {
+                        stagnantRaw = c;
+                        break;
+                    }
+                }
+            }
+
+            if (!statusRaw && stagnantRaw) {
+                statusRaw = stagnantRaw;
+                stagnantRaw = '';
+            } else if (statusRaw && stagnantRaw && statusRaw === stagnantRaw) {
+                stagnantRaw = '';
+            }
+
+            const availStockRaw = colMap.availStock !== -1 ? cleanCell(row[colMap.availStock]) : '';
+            const dailySalesRaw = colMap.dailySales !== -1 ? cleanCell(row[colMap.dailySales]) : '';
+            const safetyRaw = colMap.safety !== -1 ? cleanCell(row[colMap.safety]) : '';
+            const orderQtyRaw = colMap.orderQty !== -1 ? cleanCell(row[colMap.orderQty]) : '';
+
+            return {
+                colMap,
+                partNo: partNo || '未設定',
+                partName: partName || '未設定',
+                location: location || '未設定',
+                tag,
+                statusText: formatStatusWithEmoji(statusRaw),
+                stagnantText: stagnantRaw ? formatStatusWithEmoji(stagnantRaw) : '',
+                availStockRaw,
+                availStockText: formatWithUnit(availStockRaw, '個'),
+                dailySalesRaw,
+                dailySalesText: formatWithUnit(dailySalesRaw, '個/天'),
+                safetyRaw,
+                safetyIsDefault: safetyRaw === '',
+                safetyText: formatWithUnit(safetyRaw, '個', '5'),
+                orderQtyRaw,
+                orderQtyText: formatWithUnit(orderQtyRaw, '個', '0'),
+                primaryStatus: getRowStatus(row)
+            };
         }
 
         function updateSummaryAndChips() {
@@ -1363,7 +1749,6 @@
         function renderAlertCards() {
             const container = document.getElementById('alert-cards-container');
             const toggleBtn = document.getElementById('toggle-all-alerts-btn');
-            const colMap = detectColumns(currentHeaders);
 
             const alertEntries = [];
             currentData.forEach((row, rawIdx) => {
@@ -1373,7 +1758,6 @@
                 }
             });
 
-            // 嚴重缺料永遠排最前面
             alertEntries.sort((a, b) => (a.status === 'CRITICAL' ? 0 : 1) - (b.status === 'CRITICAL' ? 0 : 1));
 
             if (alertEntries.length === 0) {
@@ -1403,47 +1787,28 @@
 
             const cardsHtml = visibleEntries.map(({ row, rawIdx, status }) => {
                 const isCritical = status === 'CRITICAL';
-                const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : cleanCell(row[0] || row[1] || `項目 #${rawIdx + 1}`);
-                const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[2] || row[1] || '未命名零件');
-                const statusText = getRowStatusText(row, colMap);
-
-                // 動態擷取最關鍵的 3 個指標（庫存、預估值、建議採購／缺口）
-                const metrics = [];
-                const pickMetric = (idx, fallbackLabel, cls = '') => {
-                    if (idx !== -1 && cleanCell(row[idx]) !== '') {
-                        const lbl = cleanCell(currentHeaders[idx]) || fallbackLabel;
-                        metrics.push(`<span>${escapeHtml(lbl)}：<strong class="${cls}">${escapeHtml(cleanCell(row[idx]))}</strong></span>`);
-                    }
-                };
-                pickMetric(colMap.stock, '庫存', isCritical ? 'val-red' : 'val-amber');
-                pickMetric(colMap.forecast, '預估', 'val-cyan');
-                pickMetric(colMap.orderQty, '建議補貨', isCritical ? 'val-red' : 'val-amber');
-                if (metrics.length < 2) {
-                    pickMetric(colMap.safety, '安全水位', '');
-                }
-                if (metrics.length < 2) {
-                    pickMetric(colMap.location, '儲位', '');
-                }
-
+                const info = extractPartInfo(row);
                 const isSelected = selectedAlertIdx === rawIdx;
                 const barWidth = isCritical ? '100%' : '68%';
                 const barColor = isCritical ? 'var(--danger)' : 'var(--amber)';
 
                 return `
-                    <div class="alert-card ${isCritical ? 'is-critical' : 'is-restock'} ${isSelected ? 'selected' : ''}" onclick="focusAlertItem(${rawIdx})">
+                    <div class="alert-card ${isCritical ? 'is-critical' : 'is-restock'} ${isSelected ? 'selected' : ''}" onclick="openPartModalFromRaw(${rawIdx})">
                         <div class="alert-card-top">
-                            <span class="alert-part-no" title="${escapeHtml(partNo)}">${escapeHtml(partNo || '—')}</span>
-                            <span class="pill ${isCritical ? 'pill-danger' : 'pill-amber'}">${escapeHtml(statusText)}</span>
+                            <span class="alert-part-no" title="${escapeHtml(info.partNo)}">${escapeHtml(info.partNo)}</span>
+                            <span class="pill ${isCritical ? 'pill-danger' : 'pill-amber'}">${escapeHtml(info.statusText)}</span>
                         </div>
-                        <div class="alert-part-name" title="${escapeHtml(partName)}">${escapeHtml(partName || '—')}</div>
+                        <div class="alert-part-name" title="${escapeHtml(info.partName)}">${escapeHtml(info.partName)}</div>
                         <div class="alert-metrics">
-                            ${metrics.length > 0 ? metrics.join('') : `<span>點擊檢視完整庫存明細</span>`}
+                            <span>可用庫存：<strong class="${isCritical ? 'val-red' : 'val-amber'}">${escapeHtml(info.availStockText)}</strong></span>
+                            <span>日均銷量：<strong class="val-cyan">${escapeHtml(info.dailySalesText)}</strong></span>
+                            <span>建議採購：<strong class="${isCritical ? 'val-red' : 'val-amber'}">${escapeHtml(info.orderQtyText)}</strong></span>
                         </div>
                         <div class="alert-bar-track">
                             <div class="alert-bar-fill" style="width:${barWidth}; background:${barColor};"></div>
                         </div>
                         <div class="alert-card-foot">
-                            <span style="font-size:0.72rem; color:var(--muted);">${isSelected ? '已鎖定檢視（再點取消）' : '點擊鎖定此筆明細'}</span>
+                            <span style="font-size:0.72rem; color:var(--muted);">點擊開啟詳情燈箱</span>
                             <button type="button" class="row-copy-btn" onclick="copyRawRowToLine(${rawIdx}, event)">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1461,25 +1826,6 @@
         function toggleAllAlerts() {
             showAllAlerts = !showAllAlerts;
             renderAlertCards();
-        }
-
-        function focusAlertItem(rawIdx) {
-            const colMap = detectColumns(currentHeaders);
-            if (selectedAlertIdx === rawIdx) {
-                selectedAlertIdx = null;
-                document.getElementById('search-input').value = '';
-            } else {
-                selectedAlertIdx = rawIdx;
-                const row = currentData[rawIdx];
-                const keyword = (colMap.partNo !== -1 && cleanCell(row[colMap.partNo]))
-                    ? cleanCell(row[colMap.partNo])
-                    : (colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[0]));
-                document.getElementById('search-input').value = keyword;
-                currentStatusFilter = 'ALL';
-                syncFilterChipUI();
-            }
-            renderAlertCards();
-            filterTable();
         }
 
         function syncFilterChipUI() {
@@ -1505,108 +1851,169 @@
             filterTable();
         }
 
-        function formatNowTime() {
-            const d = new Date();
-            const pad = n => String(n).padStart(2, '0');
-            return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-        }
-
         function buildSingleLineMessage(row) {
-            const colMap = detectColumns(currentHeaders);
-            const statusText = getRowStatusText(row, colMap);
-            const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : '';
-            const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : '';
-            const location = colMap.location !== -1 ? cleanCell(row[colMap.location]) : '';
-
-            const lines = [];
-            lines.push(`【尚鵬汽車｜零件缺料／庫存通知】`);
-            lines.push(`缺貨狀況：${statusText}`);
-            if (partNo) lines.push(`料號：${partNo}`);
-            if (partName) lines.push(`零件名稱：${partName}`);
-            if (location) lines.push(`儲位：${location}`);
-
-            // 自動帶出表內所有庫存、預估值、安全水位、建議採購／缺口與重要數值欄位
-            const usedIdx = new Set([colMap.partNo, colMap.partName, colMap.location, colMap.status]);
-            const priorityIndices = [colMap.stock, colMap.forecast, colMap.safety, colMap.orderQty].filter(i => i !== -1);
-
-            priorityIndices.forEach(idx => {
-                if (!usedIdx.has(idx)) {
-                    const val = cleanCell(row[idx]);
-                    if (val !== '') {
-                        lines.push(`${cleanCell(currentHeaders[idx])}：${val}`);
-                        usedIdx.add(idx);
-                    }
-                }
-            });
-
-            // 補收其餘有意義的預估／銷量／天數／缺口／備註等欄位（跳過 NO. 序號）
-            const extraKeywords = ['預估', '預測', '銷量', '消耗', '用量', '庫存', '安全', '建議', '採購', '叫貨', '補貨', '缺口', '天數', '呆滯', '金額', '單價', '備註', '說明'];
-            currentHeaders.forEach((h, idx) => {
-                if (usedIdx.has(idx)) return;
-                const headerName = cleanCell(h);
-                const val = cleanCell(row[idx]);
-                if (!headerName || !val || headerName.toUpperCase() === 'NO.' || headerName === '項次') return;
-                if (extraKeywords.some(k => headerName.includes(k))) {
-                    lines.push(`${headerName}：${val}`);
-                    usedIdx.add(idx);
-                }
-            });
-
-            lines.push(`來源：${tabNames[currentTabId] || currentTabId}（${formatNowTime()}）`);
+            const info = extractPartInfo(row);
+            const lines = [
+                `【尚鵬汽車 — 零件狀態通報】`,
+                `零件料號：${info.partNo}`,
+                `零件名稱：${info.partName}`,
+                `實體儲位：${info.location}`,
+                `當前狀態：${info.statusText}`
+            ];
+            if (info.stagnantText) {
+                lines.push(`呆滯診斷：${info.stagnantText}`);
+            }
+            lines.push(`------------------------`);
+            lines.push(`可用庫存：${info.availStockText}`);
+            lines.push(`日均銷量：${info.dailySalesText}`);
+            lines.push(`安全緩衝：${info.safetyText}`);
+            lines.push(`建議採購：${info.orderQtyText}`);
             return lines.join('\n');
         }
 
         function buildBatchLineMessage(title, rows) {
-            const colMap = detectColumns(currentHeaders);
-            const lines = [];
-            lines.push(`【尚鵬汽車｜${title}】`);
-            lines.push(`來源分頁：${tabNames[currentTabId] || currentTabId}`);
-            lines.push(`統計時間：${formatNowTime()}｜共 ${rows.length} 項`);
-            lines.push(`——————————————`);
+            const lines = [
+                `【尚鵬汽車 — ${title}】`,
+                `來源分頁：${tabNames[currentTabId] || currentTabId}｜共 ${rows.length} 項`,
+                `------------------------`
+            ];
 
             rows.forEach((row, idx) => {
-                const statusText = getRowStatusText(row, colMap);
-                const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : cleanCell(row[0] || '');
-                const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[1] || '');
-                const loc = colMap.location !== -1 ? cleanCell(row[colMap.location]) : '';
-
-                lines.push(`${idx + 1}. [${statusText}] ${partNo}${partName ? ' ' + partName : ''}${loc ? '（儲位:' + loc + '）' : ''}`);
-
-                const details = [];
-                const pushDetail = (colIdx) => {
-                    if (colIdx !== -1 && cleanCell(row[colIdx]) !== '') {
-                        details.push(`${cleanCell(currentHeaders[colIdx])} ${cleanCell(row[colIdx])}`);
-                    }
-                };
-                pushDetail(colMap.stock);
-                pushDetail(colMap.forecast);
-                pushDetail(colMap.safety);
-                pushDetail(colMap.orderQty);
-
-                // 若上述關鍵欄位少於 2 個，自動補抓其他預估／銷量／缺口／天數欄位
-                if (details.length < 2) {
-                    const extraKeywords = ['預估', '銷量', '庫存', '建議', '採購', '叫貨', '缺口', '天數'];
-                    const picked = new Set([colMap.partNo, colMap.partName, colMap.location, colMap.status, colMap.stock, colMap.forecast, colMap.safety, colMap.orderQty]);
-                    currentHeaders.forEach((h, hIdx) => {
-                        if (picked.has(hIdx) || details.length >= 4) return;
-                        const hn = cleanCell(h);
-                        const val = cleanCell(row[hIdx]);
-                        if (hn && val && extraKeywords.some(k => hn.includes(k))) {
-                            details.push(`${hn} ${val}`);
-                            picked.add(hIdx);
-                        }
-                    });
-                }
-
-                if (details.length > 0) {
-                    lines.push(`   ▸ ${details.join('｜')}`);
-                }
+                const info = extractPartInfo(row);
+                lines.push(`${idx + 1}. 零件料號：${info.partNo}｜${info.partName}`);
+                lines.push(`   實體儲位：${info.location}｜當前狀態：${info.statusText}${info.stagnantText ? ' / ' + info.stagnantText : ''}`);
+                lines.push(`   可用庫存：${info.availStockText}｜日均銷量：${info.dailySalesText}｜安全緩衝：${info.safetyText}｜建議採購：${info.orderQtyText}`);
             });
 
-            lines.push(`——————————————`);
-            lines.push(`請同事協助確認庫存並安排叫貨，謝謝！`);
+            lines.push(`------------------------`);
+            lines.push(`請同事協助確認庫存與叫貨狀況，謝謝！`);
             return lines.join('\n');
         }
+
+        /* 零件詳情燈箱邏輯 */
+        function openPartModalFromFiltered(filteredIdx) {
+            const row = currentFilteredRows[filteredIdx];
+            if (!row) return;
+            openPartModalByRow(row);
+        }
+
+        function openPartModalFromRaw(rawIdx) {
+            const row = currentData[rawIdx];
+            if (!row) return;
+            selectedAlertIdx = rawIdx;
+            renderAlertCards();
+            openPartModalByRow(row);
+        }
+
+        function openPartModalByRow(row) {
+            activeModalRow = row;
+            const info = extractPartInfo(row);
+
+            document.getElementById('modal-part-no').innerText = `料號 ${info.partNo}`;
+            document.getElementById('modal-part-name').innerText = info.partName;
+
+            // 狀態徽章（各自對應正確色系，可同時顯示採購預警與呆滯診斷）
+            const getPillClassForText = (txt) => {
+                if (txt.includes('嚴重缺料') || txt.includes('未達成')) return 'pill-danger';
+                if (txt.includes('建議備貨')) return 'pill-amber';
+                if (txt.includes('呆滯風險')) return 'pill-purple';
+                return 'pill-emerald';
+            };
+
+            let badgesHtml = `<span class="pill ${getPillClassForText(info.statusText)}">${escapeHtml(info.statusText)}</span>`;
+            if (info.stagnantText) {
+                badgesHtml += `<span class="pill ${getPillClassForText(info.stagnantText)}">${escapeHtml(info.stagnantText)}</span>`;
+            }
+            document.getElementById('modal-status-badges').innerHTML = badgesHtml;
+
+            // 儲位與標籤資訊
+            let metaHtml = `<span class="pill pill-cyan">實體儲位：${escapeHtml(info.location)}</span>`;
+            if (info.tag) {
+                metaHtml += `<span class="pill" style="background:rgba(255,255,255,0.06); color:var(--text); border:1px solid var(--border-light);">${escapeHtml(info.tag)}</span>`;
+            }
+            document.getElementById('modal-meta-row').innerHTML = metaHtml;
+
+            // 四大核心指標格
+            const stockColor = info.primaryStatus === 'CRITICAL' ? '#f87171' : (info.primaryStatus === 'RESTOCK' ? '#fde047' : '#34d399');
+            const orderNum = parseFloat(info.orderQtyRaw);
+            const orderColor = !isNaN(orderNum) && orderNum > 0 ? '#f87171' : 'var(--text)';
+
+            document.getElementById('modal-kpi-grid').innerHTML = `
+                <div class="modal-kpi-item">
+                    <div class="modal-kpi-label">可用庫存</div>
+                    <div class="modal-kpi-val" style="color:${stockColor};">${escapeHtml(info.availStockText)}</div>
+                </div>
+                <div class="modal-kpi-item">
+                    <div class="modal-kpi-label">日均銷量</div>
+                    <div class="modal-kpi-val" style="color:var(--cyan);">${escapeHtml(info.dailySalesText)}</div>
+                </div>
+                <div class="modal-kpi-item">
+                    <div class="modal-kpi-label">安全緩衝${info.safetyIsDefault ? ' (預設)' : ''}</div>
+                    <div class="modal-kpi-val" style="color:#34d399;">${escapeHtml(info.safetyText)}</div>
+                </div>
+                <div class="modal-kpi-item">
+                    <div class="modal-kpi-label">建議採購</div>
+                    <div class="modal-kpi-val" style="color:${orderColor};">${escapeHtml(info.orderQtyText)}</div>
+                </div>`;
+
+            // 完整欄位明細（保留該表所有其餘欄位，不怕漏看）
+            const extraRowsHtml = currentHeaders.map((h, idx) => {
+                const label = cleanCell(h);
+                const val = cleanCell(row[idx]);
+                if (!label || label.toUpperCase() === 'NO.') return '';
+                if (idx === info.colMap.partNo || idx === info.colMap.partName || idx === info.colMap.location || idx === info.colMap.tag) return '';
+                return `<div class="modal-extra-row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(val !== '' ? val : '—')}</strong></div>`;
+            }).filter(Boolean).join('');
+
+            const extraGrid = document.getElementById('modal-extra-grid');
+            if (extraRowsHtml) {
+                extraGrid.innerHTML = extraRowsHtml;
+                extraGrid.style.display = 'grid';
+            } else {
+                extraGrid.style.display = 'none';
+            }
+
+            // LINE 訊息即時預覽
+            document.getElementById('modal-line-preview').textContent = buildSingleLineMessage(row);
+
+            const backdrop = document.getElementById('part-modal-backdrop');
+            backdrop.classList.add('open');
+            backdrop.setAttribute('aria-hidden', 'false');
+        }
+
+        function closePartModal() {
+            const backdrop = document.getElementById('part-modal-backdrop');
+            backdrop.classList.remove('open');
+            backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target === event.currentTarget) {
+                closePartModal();
+            }
+        }
+
+        function copyModalLineMessage() {
+            if (!activeModalRow) return;
+            const msg = buildSingleLineMessage(activeModalRow);
+            copyTextToClipboard(msg, '已複製零件狀態 LINE 通報，可直接貼上發送');
+        }
+
+        function lockModalPartInTable() {
+            if (!activeModalRow) return;
+            const info = extractPartInfo(activeModalRow);
+            const kw = info.partNo !== '未設定' ? info.partNo : info.partName;
+            document.getElementById('search-input').value = kw;
+            currentStatusFilter = 'ALL';
+            syncFilterChipUI();
+            filterTable();
+            closePartModal();
+            document.getElementById('data-table').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePartModal();
+        });
 
         function copyTextToClipboard(text, successMsg) {
             const fallbackCopy = () => {
@@ -1650,7 +2057,7 @@
             const row = currentFilteredRows[filteredIdx];
             if (!row) return;
             const msg = buildSingleLineMessage(row);
-            copyTextToClipboard(msg, '已複製單筆 LINE 通知訊息，可直接貼上發送');
+            copyTextToClipboard(msg, '已複製零件狀態 LINE 通報，可直接貼上發送');
         }
 
         function copyRawRowToLine(rawIdx, event) {
@@ -1658,7 +2065,7 @@
             const row = currentData[rawIdx];
             if (!row) return;
             const msg = buildSingleLineMessage(row);
-            copyTextToClipboard(msg, '已複製此缺料項目 LINE 訊息，可直接貼上發送');
+            copyTextToClipboard(msg, '已複製缺料項目 LINE 通報，可直接貼上發送');
         }
 
         function copyShortageSummaryToLine() {
@@ -1717,21 +2124,28 @@
                     return;
                 }
 
-                // 智慧定位標題行 (直接對應您現在乾淨的表頭)
-                let headerRowIdx = 0;
-                for (let i = 0; i < Math.min(10, data.length); i++) {
-                    const rowStr = data[i].join(' ');
-                    if (rowStr.includes("NO.") || rowStr.includes("料號") || rowStr.includes("零件名稱") || rowStr.includes("月份")) {
-                        headerRowIdx = i;
-                        break;
-                    }
+                // 精準定位真正表頭行（避開單格區段標題列）
+                const headerRowIdx = findHeaderRowIndex(data);
+                const prevRow = headerRowIdx > 0 ? data[headerRowIdx - 1] : [];
+                const rawRows = data.slice(headerRowIdx + 1).filter(row => row.filter(c => cleanCell(c) !== '').length >= 2);
+                const maxCols = Math.max(data[headerRowIdx].length, ...rawRows.slice(0, 30).map(r => r.length));
+
+                const headers = [];
+                for (let c = 0; c < maxCols; c++) {
+                    const cur = cleanCell(data[headerRowIdx][c]);
+                    const above = cleanCell(prevRow[c]);
+                    headers.push(cur || above || `欄位 ${c + 1}`);
                 }
 
-                const headers = data[headerRowIdx];
                 currentHeaders = headers;
-                tableHeaders.innerHTML = headers.map(h => `<th>${escapeHtml(cleanCell(h))}</th>`).join('') + `<th style="text-align:center;">LINE 通知</th>`;
+                tableHeaders.innerHTML = headers.map(h => `<th>${escapeHtml(h)}</th>`).join('') + `<th style="text-align:center;">LINE 通知</th>`;
 
-                const rows = data.slice(headerRowIdx + 1).filter(row => row.some(cell => cell !== ''));
+                const rows = rawRows.map(r => {
+                    const padded = r.slice();
+                    while (padded.length < maxCols) padded.push('');
+                    return padded;
+                });
+
                 currentData = rows;
                 currentFilteredRows = rows;
 
@@ -1765,17 +2179,18 @@
                 let cellsHtml = row.map(cell => {
                     let formatted = cleanCell(cell);
                     let safeText = escapeHtml(formatted);
+                    let alreadyHasEmoji = hasLeadingEmoji(formatted);
 
                     if (formatted.includes("嚴重缺料")) {
-                        return `<td><span class="badge badge-red">🚨 ${safeText}</span></td>`;
+                        return `<td><span class="badge badge-red">${alreadyHasEmoji ? '' : '🚨 '}${safeText}</span></td>`;
                     } else if (formatted.includes("建議備貨")) {
-                        return `<td><span class="badge badge-yellow">⚠️ ${safeText}</span></td>`;
+                        return `<td><span class="badge badge-yellow">${alreadyHasEmoji ? '' : '⚠️ '}${safeText}</span></td>`;
                     } else if (formatted.includes("庫存正常") || formatted.includes("已達成") || formatted.includes("週轉正常")) {
-                        return `<td><span class="badge badge-green">✅ ${safeText}</span></td>`;
+                        return `<td><span class="badge badge-green">${alreadyHasEmoji ? '' : '🟢 '}${safeText}</span></td>`;
                     } else if (formatted.includes("呆滯風險")) {
-                        return `<td><span class="badge badge-purple">🧊 ${safeText}</span></td>`;
+                        return `<td><span class="badge badge-purple">${alreadyHasEmoji ? '' : '🧊 '}${safeText}</span></td>`;
                     } else if (formatted.includes("未達成")) {
-                        return `<td><span class="badge badge-red">❌ ${safeText}</span></td>`;
+                        return `<td><span class="badge badge-red">${alreadyHasEmoji ? '' : '❌ '}${safeText}</span></td>`;
                     }
 
                     return `<td>${safeText}</td>`;
@@ -1792,7 +2207,7 @@
                         </button>
                     </td>`;
 
-                return `<tr class="${rowClass}">${cellsHtml}</tr>`;
+                return `<tr class="${rowClass}" onclick="openPartModalFromFiltered(${filteredIdx})" title="點擊開啟零件詳情與 LINE 通報燈箱">${cellsHtml}</tr>`;
             }).join('');
 
             tableBody.innerHTML = html;
