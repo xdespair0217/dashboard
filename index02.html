@@ -7,182 +7,797 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         :root {
-            --bg-body: #f4f6f9;
-            --navbar-bg: #111827;
-            --card-bg: #ffffff;
-            --border-card: #e5e7eb;
-            --text-dark: #1f2937;
-            --text-muted: #6b7280;
-            --text-light: #9ca3af;
-            
-            --btn-blue: #2563eb;
-            --alert-red: #dc2626;
+            --bg: #0a0e17;
+            --card: #111827;
+            --card-inner: #161f30;
+            --border: #1f2937;
+            --border-light: #2d3a4f;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --cyan: #22d3ee;
+            --cyan-bg: rgba(34, 211, 238, 0.14);
+            --emerald: #10b981;
+            --emerald-bg: rgba(16, 185, 129, 0.16);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.16);
+            --purple: #a855f7;
+            --purple-bg: rgba(168, 85, 247, 0.16);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.16);
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-body);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
-            color: var(--text-dark);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.06), transparent 36%),
+                radial-gradient(circle at 88% 0%, rgba(168, 85, 247, 0.05), transparent 34%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            color: var(--text);
+            line-height: 1.55;
+            padding: 16px 20px 28px 20px;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
         }
 
-        /* 頂部導覽列 */
-        .navbar {
-            background-color: var(--navbar-bg);
-            color: #ffffff;
-            padding: 12px 18px;
+        .container {
+            max-width: 1760px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 頂部控制列 (.topbar) */
+        .topbar {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+            gap: 14px;
+            background: linear-gradient(180deg, #131c2e 0%, var(--card) 100%);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         }
-        .navbar-title {
-            font-size: 1.05rem;
-            font-weight: 700;
+
+        .brand {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 14px;
         }
-        .navbar-sub {
-            font-size: 0.7rem;
-            color: #94a3af;
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.14rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            color: var(--muted);
             margin-top: 2px;
+            letter-spacing: 0.45px;
         }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
         .status-badge {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 5px 10px;
-            border-radius: 6px;
+            background: var(--emerald-bg);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 6px 13px;
+            border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 7px;
+            white-space: nowrap;
         }
 
-        /* 分頁切換容器 */
-        .mode-switcher-container {
-            max-width: 1440px;
-            margin: 12px auto 0 auto;
-            padding: 0 12px;
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            display: inline-block;
+            flex-shrink: 0;
         }
-        .dual-track-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .primary-modes {
-            display: flex;
-            background: #e2e8f0;
-            padding: 4px;
-            border-radius: 10px;
-            gap: 4px;
-            flex: 1;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .primary-modes::-webkit-scrollbar { display: none; }
-        
-        .mode-btn {
-            flex: 1;
-            padding: 9px 12px;
-            text-align: center;
-            font-size: 0.8rem;
+
+        /* 通用按鈕樣式 */
+        .action-btn {
+            background: var(--card-inner);
+            color: var(--text);
+            border: 1px solid var(--border-light);
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 0.81rem;
             font-weight: 700;
-            color: #475569;
-            background: transparent;
-            border: none;
-            border-radius: 7px;
+            font-family: inherit;
             cursor: pointer;
             transition: all 0.15s ease;
             display: inline-flex;
-            justify-content: center;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            user-select: none;
             white-space: nowrap;
         }
-        .mode-btn:hover {
-            color: #0f172a;
-            background: rgba(255,255,255,0.5);
-        }
-        .mode-btn.active {
-            background: #ffffff;
-            color: #0f172a;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            font-weight: 800;
+
+        .action-btn:hover {
+            border-color: #4b5563;
+            background: #1e293b;
         }
 
-        .main-container {
-            max-width: 1440px;
-            margin: 10px auto 30px auto;
-            padding: 0 12px;
+        .action-btn:active {
+            transform: scale(0.98);
         }
 
-        /* 頂部 KPI 卡片區 */
-        .kpi-grid {
+        .btn-emerald {
+            background: #059669;
+            border-color: var(--emerald);
+            color: #ffffff;
+        }
+
+        .btn-emerald:hover {
+            background: #047857;
+            border-color: #34d399;
+        }
+
+        .btn-cyan {
+            background: rgba(34, 211, 238, 0.14);
+            border-color: rgba(34, 211, 238, 0.45);
+            color: #67e8f9;
+        }
+
+        .btn-cyan:hover {
+            background: rgba(34, 211, 238, 0.24);
+            color: #ffffff;
+        }
+
+        .btn-danger-soft {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+        }
+
+        .btn-danger-soft:hover {
+            background: rgba(239, 68, 68, 0.28);
+            color: #ffffff;
+        }
+
+        .btn-sm {
+            padding: 4px 9px;
+            font-size: 0.75rem;
+            border-radius: 7px;
+        }
+
+        /* 三大分頁模組切換列 */
+        .tab-nav {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
-        .kpi-card {
-            background: var(--card-bg);
-            padding: 14px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border-card);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .kpi-title { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
-        .kpi-value { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin-top: 4px; }
-
-        /* 搜尋工具列 */
-        .toolbar {
-            margin-bottom: 14px;
+        .mode-btn {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.91rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            transition: all 0.2s ease;
+            user-select: none;
+            text-align: left;
+        }
+
+        .mode-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: transparent;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+            background: #141d2e;
+            transform: translateY(-1px);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(180deg, #1a253a 0%, var(--card-inner) 100%);
+            border-color: var(--cyan);
+            color: #ffffff;
+            box-shadow: 0 0 22px rgba(34, 211, 238, 0.16);
+        }
+
+        .mode-btn.active::after {
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+        }
+
+        .tab-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .tab-arrow {
+            color: var(--muted);
+            opacity: 0.5;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .mode-btn:hover .tab-arrow {
+            opacity: 0.9;
+            transform: translateX(2px);
+        }
+
+        .mode-btn.active .tab-arrow {
+            color: var(--cyan);
+            opacity: 1;
+            transform: translateX(2px);
+        }
+
+        /* 統一樣式 SVG 圖示方框 (.icon-box) */
+        .icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-box-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+        }
+
+        .icon-cyan {
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .icon-emerald {
+            background: var(--emerald-bg);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .icon-amber {
+            background: var(--amber-bg);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .icon-purple {
+            background: var(--purple-bg);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+        }
+
+        .icon-danger {
+            background: var(--danger-bg);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        /* 主戰情外層卡片 */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        /* 非對稱 Bento KPI 列（警示指標大卡 + 基準參數精巧卡） */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: 1.25fr 1.25fr 0.75fr 0.75fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-box {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .kpi-box.clickable {
+            cursor: pointer;
+        }
+
+        .kpi-box.clickable:hover {
+            transform: translateY(-1px);
+            border-color: var(--border-light);
+        }
+
+        .kpi-box.kpi-danger {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.1) 0%, var(--card-inner) 60%);
+            border-color: rgba(239, 68, 68, 0.42);
+        }
+
+        .kpi-box.kpi-danger:hover {
+            border-color: var(--danger);
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.16);
+        }
+
+        .kpi-box.kpi-purple {
+            background: linear-gradient(145deg, rgba(168, 85, 247, 0.1) 0%, var(--card-inner) 60%);
+            border-color: rgba(168, 85, 247, 0.42);
+        }
+
+        .kpi-box.kpi-purple:hover {
+            border-color: var(--purple);
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.16);
+        }
+
+        .kpi-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .kpi-num {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi-sub {
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+
+        /* 膠囊徽章 */
+        .pill {
+            font-size: 0.73rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pill-cyan {
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .pill-danger {
+            background: var(--danger-bg);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
+
+        .pill-amber {
+            background: var(--amber-bg);
+            color: #fde047;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .pill-emerald {
+            background: var(--emerald-bg);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .pill-purple {
+            background: var(--purple-bg);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+
+        /* 即時缺料提醒速報區（對標 index30 橫向監控卡列） */
+        .alert-section {
+            margin-bottom: 18px;
+        }
+
+        .section-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 9px;
             flex-wrap: wrap;
         }
+
+        .section-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section-hint {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .section-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 11px;
+        }
+
+        .alert-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 13px 14px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .alert-card.is-critical {
+            border-color: rgba(239, 68, 68, 0.42);
+            background: linear-gradient(160deg, rgba(239, 68, 68, 0.08) 0%, var(--card-inner) 65%);
+        }
+
+        .alert-card.is-restock {
+            border-color: rgba(245, 158, 11, 0.36);
+            background: linear-gradient(160deg, rgba(245, 158, 11, 0.07) 0%, var(--card-inner) 65%);
+        }
+
+        .alert-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-1px);
+        }
+
+        .alert-card.selected {
+            border-color: var(--cyan);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+        }
+
+        .alert-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-part-no {
+            font-size: 0.83rem;
+            font-weight: 800;
+            color: var(--cyan);
+            letter-spacing: 0.3px;
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .alert-part-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .alert-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 0.76rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .alert-metrics strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .alert-metrics strong.val-red {
+            color: #fca5a5;
+        }
+
+        .alert-metrics strong.val-amber {
+            color: #fde047;
+        }
+
+        .alert-metrics strong.val-cyan {
+            color: var(--cyan);
+        }
+
+        .alert-bar-track {
+            background: var(--bg);
+            height: 5px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .alert-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        .alert-card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .alert-empty-banner {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        /* 快篩鍵面板（對標 index30 .filter-panel） */
+        .filter-panel {
+            background: var(--card-inner);
+            border: 1px solid var(--border-light);
+            border-radius: 13px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .filter-row-between {
+            justify-content: space-between;
+        }
+
+        .filter-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            min-width: 78px;
+        }
+
+        .f-chip {
+            background: var(--bg);
+            border: 1px solid var(--border-light);
+            color: var(--muted);
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 0.79rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .f-chip:hover {
+            color: var(--text);
+            border-color: #64748b;
+        }
+
+        .f-chip.active {
+            background: var(--cyan-bg);
+            border-color: var(--cyan);
+            color: #ffffff;
+        }
+
+        .f-chip.danger-chip.active {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #fca5a5;
+        }
+
+        .f-chip.amber-chip.active {
+            background: var(--amber-bg);
+            border-color: var(--amber);
+            color: #fde047;
+        }
+
+        .f-chip.purple-chip.active {
+            background: var(--purple-bg);
+            border-color: var(--purple);
+            color: #e9d5ff;
+        }
+
+        .f-chip.emerald-chip.active {
+            background: var(--emerald-bg);
+            border-color: var(--emerald);
+            color: #6ee7b7;
+        }
+
+        .chip-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .search-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+            max-width: 420px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
         .search-box {
             width: 100%;
-            max-width: 420px;
-            padding: 10px 14px;
-            background: #ffffff;
-            border: 1px solid var(--border-card);
-            border-radius: 8px;
-            font-size: 0.9rem;
+            padding: 7px 12px 7px 34px;
+            background: var(--bg);
+            border: 1px solid var(--border-light);
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-family: inherit;
             outline: none;
-            color: var(--text-dark);
+            color: var(--text);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .search-box:focus { border-color: var(--btn-blue); }
 
-        /* 表格容器：支援左右與上下卷軸 */
+        .search-box::placeholder {
+            color: var(--muted);
+        }
+
+        .search-box:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+        }
+
+        .filter-right-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 表格容器：支援左右與上下捲軸 */
         .table-container {
-            background: var(--card-bg);
-            border-radius: 10px;
+            width: 100%;
+            background: var(--card-inner);
+            border-radius: 12px;
             overflow-x: auto;
             overflow-y: auto;
-            border: 1px solid var(--border-card);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
             max-height: 72vh;
             -webkit-overflow-scrolling: touch;
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #0d1320;
+            border-radius: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--border-light);
+            border-radius: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #475569;
         }
 
         table {
@@ -190,32 +805,79 @@
             min-width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
         }
+
         th {
-            background: #0f172a;
-            color: #ffffff;
-            padding: 10px 14px;
+            background: #0d1320;
+            color: var(--muted);
+            padding: 11px 13px;
             font-weight: 700;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
+            font-size: 0.78rem;
+            letter-spacing: 0.4px;
             position: sticky;
             top: 0;
             z-index: 10;
             white-space: nowrap;
+            border-bottom: 1px solid var(--border-light);
         }
+
         td {
-            padding: 10px 14px;
-            border-bottom: 1px solid #f1f5f9;
-            color: #334155;
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        tbody tr.row-critical td {
+            background-color: rgba(239, 68, 68, 0.065);
+        }
+
+        tbody tr.row-restock td {
+            background-color: rgba(245, 158, 11, 0.045);
+        }
+
+        tbody tr.row-stagnant td {
+            background-color: rgba(168, 85, 247, 0.045);
+        }
+
+        tbody tr:hover td {
+            background-color: rgba(34, 211, 238, 0.06);
+        }
+
+        /* 單列複製 LINE 按鈕 */
+        .row-copy-btn {
+            background: rgba(16, 185, 129, 0.13);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
             white-space: nowrap;
         }
-        tr:hover { background-color: #f8fafc; }
 
-        /* 狀態標籤徽章 */
+        .row-copy-btn:hover {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: var(--emerald);
+            color: #ffffff;
+        }
+
+        .row-copy-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* 狀態標籤徽章（高對比深色樣式） */
         .badge {
-            padding: 3px 8px;
-            border-radius: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
             font-weight: 700;
             font-size: 0.75rem;
             display: inline-flex;
@@ -223,78 +885,342 @@
             gap: 4px;
             white-space: nowrap;
         }
-        .badge-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-        .badge-yellow { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-        .badge-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-        .badge-purple { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
 
-        .loading-spinner { text-align: center; padding: 50px; color: var(--text-muted); font-size: 0.9rem; }
+        .badge-red {
+            background: var(--danger-bg);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
 
-        @media (max-width: 768px) {
-            .navbar { padding: 10px 14px; }
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .primary-modes { flex-direction: column; width: 100%; }
-            .mode-btn { width: 100%; justify-content: flex-start; }
+        .badge-yellow {
+            background: var(--amber-bg);
+            color: #fde047;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .badge-green {
+            background: var(--emerald-bg);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .badge-purple {
+            background: var(--purple-bg);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 50px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* 浮動 Toast 提示（對標 index30） */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--card-inner);
+            color: #ffffff;
+            border: 1px solid var(--cyan);
+            padding: 11px 18px;
+            border-radius: 11px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 120;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        }
+
+        .toast.show {
+            display: inline-flex;
+        }
+
+        /* 響應式斷點 */
+        @media (max-width: 1080px) {
+            .kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .tab-nav {
+                grid-template-columns: 1fr;
+            }
+            .search-wrap {
+                max-width: 100%;
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .topbar {
+                padding: 12px 14px;
+            }
+            .card {
+                padding: 14px;
+            }
+            .kpi-row {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 </head>
 <body>
-
-    <div class="navbar">
-        <div>
-            <div class="navbar-title"><span>🚗</span> 尚鵬汽車 — 全自動採購與呆滯診斷 Web 戰情室</div>
-            <div class="navbar-sub">EXECUTIVE DUAL-TRACK PROCUREMENT & DEAD STOCK DIAGNOSIS DASHBOARD</div>
+    <div class="container">
+        <!-- 頂部控制列 -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">尚鵬汽車 — 全自動採購與呆滯診斷 Web 戰情室</h1>
+                    <p class="brand-sub">EXECUTIVE DUAL-TRACK PROCUREMENT & DEAD STOCK DIAGNOSIS DASHBOARD</p>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="action-btn btn-emerald" onclick="copyShortageSummaryToLine()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    一鍵複製缺料通報 (LINE)
+                </button>
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                    </svg>
+                    Google 雲端即時連線
+                </div>
+            </div>
         </div>
-        <div class="status-badge"><span>●</span> Google 雲端即時連線</div>
-    </div>
 
-    <div class="mode-switcher-container">
-        <div class="dual-track-nav">
-            <div class="primary-modes" id="tab-bar-container">
-                <button class="mode-btn active" onclick="switchTab('dash', this)"><span>📌</span> Dashboard 綜合總覽</button>
-                <button class="mode-btn" onclick="switchTab('top100', this)"><span>🔥</span> Top100 促銷爆款</button>
-                <button class="mode-btn" onclick="switchTab('custom', this)"><span>🔍</span> 自訂追蹤與呆滯診斷</button>
-                <button class="mode-btn" onclick="switchTab('target', this)"><span>🎯</span> 7-12月採購目標進度</button>
-                <button class="mode-btn" onclick="switchTab('manual', this)"><span>📖</span> 官方系統手冊</button>
+        <!-- 三大核心分頁模組列 -->
+        <div class="tab-nav" id="tab-bar-container">
+            <button type="button" class="mode-btn active" onclick="switchTab('dash', this)">
+                <span class="tab-left">
+                    <span class="icon-box icon-cyan">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+                            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+                            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+                        </svg>
+                    </span>
+                    <span>Dashboard 綜合總覽</span>
+                </span>
+                <svg class="tab-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <button type="button" class="mode-btn" onclick="switchTab('top100', this)">
+                <span class="tab-left">
+                    <span class="icon-box icon-amber">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                        </svg>
+                    </span>
+                    <span>Top100 促銷爆款</span>
+                </span>
+                <svg class="tab-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <button type="button" class="mode-btn" onclick="switchTab('custom', this)">
+                <span class="tab-left">
+                    <span class="icon-box icon-purple">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                    </span>
+                    <span>自訂追蹤與呆滯診斷</span>
+                </span>
+                <svg class="tab-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- 主戰情卡片區 -->
+        <div class="card">
+            <!-- 非對稱 Bento KPI 列（點擊警示卡可直接快篩） -->
+            <div class="kpi-row">
+                <div class="kpi-box kpi-danger clickable" onclick="setStatusFilter('CRITICAL')" title="點擊立即篩選嚴重缺料品項">
+                    <div class="kpi-head">
+                        <div class="kpi-label">嚴重缺料警示數</div>
+                        <span class="icon-box icon-box-sm icon-danger" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="kpi-num" id="kpi-alert-count" style="color: #f87171;">--</div>
+                    <div class="kpi-sub" id="kpi-alert-sub">點擊卡片可立即篩選缺料清單</div>
+                </div>
+
+                <div class="kpi-box kpi-purple clickable" onclick="setStatusFilter('STAGNANT')" title="點擊立即篩選呆滯風險品項">
+                    <div class="kpi-head">
+                        <div class="kpi-label">呆滯風險件數</div>
+                        <span class="icon-box icon-box-sm icon-purple" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="kpi-num" id="kpi-stagnant-count" style="color: #c084fc;">--</div>
+                    <div class="kpi-sub" id="kpi-stagnant-sub">點擊卡片可立即篩選呆滯品項</div>
+                </div>
+
+                <div class="kpi-box">
+                    <div class="kpi-head">
+                        <div class="kpi-label">叫貨到貨前置天數</div>
+                        <span class="icon-box icon-box-sm icon-cyan" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="kpi-num" style="color: var(--cyan);">7 天</div>
+                    <div class="kpi-sub">叫貨補貨基準週期</div>
+                </div>
+
+                <div class="kpi-box">
+                    <div class="kpi-head">
+                        <div class="kpi-label">全域預設安全緩衝</div>
+                        <span class="icon-box icon-box-sm icon-emerald" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="kpi-num" style="color: #34d399;">5 個</div>
+                    <div class="kpi-sub">最低安全備品水位</div>
+                </div>
+            </div>
+
+            <!-- 即時缺料提醒速報卡區（優先直擊缺料品項 + 單筆/整批複製 LINE） -->
+            <div class="alert-section" id="alert-section">
+                <div class="section-bar">
+                    <div class="section-title-group">
+                        <span class="icon-box icon-box-sm icon-danger" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </span>
+                        <span class="section-title">即時缺料與補貨預警速報</span>
+                        <span class="pill pill-danger" id="alert-critical-pill">嚴重缺料 0 項</span>
+                        <span class="pill pill-amber" id="alert-restock-pill">建議備貨 0 項</span>
+                        <span class="section-hint">（點擊任一卡片可直接鎖定下方明細，或直接點按鈕複製 LINE 通知）</span>
+                    </div>
+                    <div class="section-actions">
+                        <button type="button" class="action-btn btn-sm" id="toggle-all-alerts-btn" style="display: none;" onclick="toggleAllAlerts()">展開全部預警</button>
+                        <button type="button" class="action-btn btn-sm btn-danger-soft" onclick="copyShortageSummaryToLine()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            複製全部缺料 (LINE)
+                        </button>
+                    </div>
+                </div>
+                <div id="alert-cards-container">
+                    <div class="alert-empty-banner" style="background: var(--card-inner); border-color: var(--border); color: var(--muted);">
+                        正在掃描雲端庫存缺料預警...
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快篩鍵與搜尋操作面板 -->
+            <div class="filter-panel">
+                <div class="filter-row" id="status-filter-row">
+                    <span class="filter-label">狀態快篩：</span>
+                    <button type="button" class="f-chip active" data-status="ALL" onclick="setStatusFilter('ALL')">
+                        全部品項 <span class="chip-count" id="count-all">0</span>
+                    </button>
+                    <button type="button" class="f-chip danger-chip" data-status="CRITICAL" onclick="setStatusFilter('CRITICAL')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        嚴重缺料 <span class="chip-count" id="count-critical">0</span>
+                    </button>
+                    <button type="button" class="f-chip amber-chip" data-status="RESTOCK" onclick="setStatusFilter('RESTOCK')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        建議備貨 <span class="chip-count" id="count-restock">0</span>
+                    </button>
+                    <button type="button" class="f-chip purple-chip" data-status="STAGNANT" onclick="setStatusFilter('STAGNANT')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        呆滯風險 <span class="chip-count" id="count-stagnant">0</span>
+                    </button>
+                    <button type="button" class="f-chip emerald-chip" data-status="NORMAL" onclick="setStatusFilter('NORMAL')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        庫存正常 <span class="chip-count" id="count-normal">0</span>
+                    </button>
+                </div>
+
+                <div class="filter-row filter-row-between">
+                    <div class="search-area">
+                        <span class="filter-label">關鍵字搜尋：</span>
+                        <div class="search-wrap">
+                            <span class="search-icon" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </span>
+                            <input type="text" id="search-input" class="search-box" placeholder="快速搜尋料號、零件名稱或儲位..." oninput="filterTable()">
+                        </div>
+                    </div>
+
+                    <div class="filter-right-actions">
+                        <div id="row-count-display" class="pill pill-cyan">顯示筆數：--</div>
+                        <button type="button" class="action-btn btn-sm btn-cyan" onclick="copyFilteredToLine()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            複製目前清單 (LINE)
+                        </button>
+                        <button type="button" class="action-btn btn-sm" onclick="resetFilters()">重設篩選</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主資料表格 -->
+            <div class="table-container">
+                <table id="data-table">
+                    <thead>
+                        <tr id="table-headers"></tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr><td colspan="15" class="loading-spinner">🔄 正在連線讀取 Google 雲端數據，請稍候...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
-    <div class="main-container">
-        <div class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title">叫貨到貨前置天數</div>
-                <div class="kpi-value">7 天</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">全域預設安全緩衝</div>
-                <div class="kpi-value">5 個</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">🚨 嚴重缺料警示數</div>
-                <div class="kpi-value" id="kpi-alert-count" style="color:var(--alert-red);">--</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">🧊 呆滯風險件數</div>
-                <div class="kpi-value" id="kpi-stagnant-count" style="color:#7e22ce;">--</div>
-            </div>
-        </div>
-
-        <div class="toolbar">
-            <input type="text" id="search-input" class="search-box" placeholder="🔍 快速搜尋料號、零件名稱或儲位..." oninput="filterTable()">
-            <div id="row-count-display" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">顯示筆數：--</div>
-        </div>
-
-        <div class="table-container">
-            <table id="data-table">
-                <thead>
-                    <tr id="table-headers"></tr>
-                </thead>
-                <tbody id="table-body">
-                    <tr><td colspan="15" class="loading-spinner">🔄 正在連線讀取 Google 雲端數據，請稍候...</td></tr>
-                </tbody>
-            </table>
-        </div>
+    <!-- 複製成功 Toast 提示 -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-msg">已複製 LINE 通知訊息</span>
     </div>
 
     <script>
@@ -306,7 +1232,20 @@
             manual: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQe7p6Eh_TNUQMJjwaerFPf-V3ihBDJ2UKrzdPehSlXYi5CjQCCiWeTQ6co0QQR2pkMpPPYN7Fw9cjO/pub?gid=314474430&single=true&output=csv"
         };
 
+        const tabNames = {
+            dash: "Dashboard 綜合總覽",
+            top100: "Top100 促銷爆款",
+            custom: "自訂追蹤與呆滯診斷"
+        };
+
+        let currentTabId = 'dash';
+        let currentHeaders = [];
         let currentData = [];
+        let currentFilteredRows = [];
+        let currentStatusFilter = 'ALL';
+        let selectedAlertIdx = null;
+        let showAllAlerts = false;
+        let toastTimer = null;
 
         function parseCSV(text) {
             let lines = text.split(/\r\n|\n/);
@@ -329,7 +1268,436 @@
             }).filter(row => row.some(cell => cell !== ''));
         }
 
+        function cleanCell(val) {
+            return (val || '').replace(/^"|"$/g, '').trim();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getRowStatus(row) {
+            const joined = row.map(cleanCell).join(' ');
+            if (joined.includes("嚴重缺料") || joined.includes("未達成")) return 'CRITICAL';
+            if (joined.includes("建議備貨")) return 'RESTOCK';
+            if (joined.includes("呆滯風險")) return 'STAGNANT';
+            if (joined.includes("庫存正常") || joined.includes("已達成") || joined.includes("週轉正常")) return 'NORMAL';
+            return 'OTHER';
+        }
+
+        function detectColumns(headers) {
+            const cleaned = headers.map(cleanCell);
+            const findIdx = (patterns, excludePatterns = []) => {
+                for (let i = 0; i < cleaned.length; i++) {
+                    const h = cleaned[i];
+                    if (excludePatterns.some(ex => h.includes(ex))) continue;
+                    if (patterns.some(p => h.includes(p))) return i;
+                }
+                return -1;
+            };
+
+            return {
+                partNo: findIdx(['料號', '零件編號', '件號', '編號']),
+                partName: findIdx(['零件名稱', '品名', '名稱', '品項']),
+                location: findIdx(['儲位', '庫位', '位置']),
+                status: findIdx(['狀態', '診斷', '警示', '燈號', '結果']),
+                stock: findIdx(['現有庫存', '目前庫存', '庫存數', '庫存量', '庫存'], ['安全', '狀態', '天數', '診斷', '呆滯']),
+                forecast: findIdx(['預估', '預測', '月均', '日均', '銷量', '消耗', '用量', '需求']),
+                orderQty: findIdx(['建議採購', '建議叫貨', '叫貨', '補貨', '採購量', '缺口', '下單']),
+                safety: findIdx(['安全', '緩衝', '水位'])
+            };
+        }
+
+        function getRowStatusText(row, colMap) {
+            if (colMap.status !== -1 && cleanCell(row[colMap.status])) {
+                return cleanCell(row[colMap.status]);
+            }
+            for (const cell of row) {
+                const c = cleanCell(cell);
+                if (c.includes("嚴重缺料") || c.includes("建議備貨") || c.includes("呆滯風險") || c.includes("庫存正常") || c.includes("週轉正常") || c.includes("已達成") || c.includes("未達成")) {
+                    return c;
+                }
+            }
+            return '—';
+        }
+
+        function updateSummaryAndChips() {
+            let criticalCount = 0;
+            let restockCount = 0;
+            let stagnantCount = 0;
+            let normalCount = 0;
+
+            currentData.forEach(row => {
+                const st = getRowStatus(row);
+                if (st === 'CRITICAL') criticalCount++;
+                else if (st === 'RESTOCK') restockCount++;
+                else if (st === 'STAGNANT') stagnantCount++;
+                else if (st === 'NORMAL') normalCount++;
+            });
+
+            document.getElementById('kpi-alert-count').innerText = `${criticalCount} 項`;
+            document.getElementById('kpi-alert-sub').innerText = restockCount > 0
+                ? `另有建議備貨 ${restockCount} 項｜點擊立即快篩`
+                : `目前共監控 ${currentData.length} 筆品項｜點擊立即快篩`;
+
+            document.getElementById('kpi-stagnant-count').innerText = `${stagnantCount} 項`;
+            document.getElementById('kpi-stagnant-sub').innerText = currentData.length > 0
+                ? `佔本表品項 ${(stagnantCount / currentData.length * 100).toFixed(1)}%｜點擊立即快篩`
+                : '點擊卡片可立即篩選呆滯品項';
+
+            document.getElementById('count-all').innerText = currentData.length;
+            document.getElementById('count-critical').innerText = criticalCount;
+            document.getElementById('count-restock').innerText = restockCount;
+            document.getElementById('count-stagnant').innerText = stagnantCount;
+            document.getElementById('count-normal').innerText = normalCount;
+
+            document.getElementById('alert-critical-pill').innerText = `嚴重缺料 ${criticalCount} 項`;
+            document.getElementById('alert-restock-pill').innerText = `建議備貨 ${restockCount} 項`;
+        }
+
+        function renderAlertCards() {
+            const container = document.getElementById('alert-cards-container');
+            const toggleBtn = document.getElementById('toggle-all-alerts-btn');
+            const colMap = detectColumns(currentHeaders);
+
+            const alertEntries = [];
+            currentData.forEach((row, rawIdx) => {
+                const st = getRowStatus(row);
+                if (st === 'CRITICAL' || st === 'RESTOCK') {
+                    alertEntries.push({ row, rawIdx, status: st });
+                }
+            });
+
+            // 嚴重缺料永遠排最前面
+            alertEntries.sort((a, b) => (a.status === 'CRITICAL' ? 0 : 1) - (b.status === 'CRITICAL' ? 0 : 1));
+
+            if (alertEntries.length === 0) {
+                toggleBtn.style.display = 'none';
+                container.innerHTML = `
+                    <div class="alert-empty-banner">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        目前「${escapeHtml(tabNames[currentTabId] || currentTabId)}」無嚴重缺料或急需補貨項目，庫存水位正常。
+                    </div>`;
+                return;
+            }
+
+            const MAX_PREVIEW = 8;
+            if (alertEntries.length > MAX_PREVIEW) {
+                toggleBtn.style.display = 'inline-flex';
+                toggleBtn.innerText = showAllAlerts
+                    ? `收合為前 ${MAX_PREVIEW} 筆`
+                    : `展開全部預警 (${alertEntries.length})`;
+            } else {
+                toggleBtn.style.display = 'none';
+            }
+
+            const visibleEntries = showAllAlerts ? alertEntries : alertEntries.slice(0, MAX_PREVIEW);
+
+            const cardsHtml = visibleEntries.map(({ row, rawIdx, status }) => {
+                const isCritical = status === 'CRITICAL';
+                const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : cleanCell(row[0] || row[1] || `項目 #${rawIdx + 1}`);
+                const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[2] || row[1] || '未命名零件');
+                const statusText = getRowStatusText(row, colMap);
+
+                // 動態擷取最關鍵的 3 個指標（庫存、預估值、建議採購／缺口）
+                const metrics = [];
+                const pickMetric = (idx, fallbackLabel, cls = '') => {
+                    if (idx !== -1 && cleanCell(row[idx]) !== '') {
+                        const lbl = cleanCell(currentHeaders[idx]) || fallbackLabel;
+                        metrics.push(`<span>${escapeHtml(lbl)}：<strong class="${cls}">${escapeHtml(cleanCell(row[idx]))}</strong></span>`);
+                    }
+                };
+                pickMetric(colMap.stock, '庫存', isCritical ? 'val-red' : 'val-amber');
+                pickMetric(colMap.forecast, '預估', 'val-cyan');
+                pickMetric(colMap.orderQty, '建議補貨', isCritical ? 'val-red' : 'val-amber');
+                if (metrics.length < 2) {
+                    pickMetric(colMap.safety, '安全水位', '');
+                }
+                if (metrics.length < 2) {
+                    pickMetric(colMap.location, '儲位', '');
+                }
+
+                const isSelected = selectedAlertIdx === rawIdx;
+                const barWidth = isCritical ? '100%' : '68%';
+                const barColor = isCritical ? 'var(--danger)' : 'var(--amber)';
+
+                return `
+                    <div class="alert-card ${isCritical ? 'is-critical' : 'is-restock'} ${isSelected ? 'selected' : ''}" onclick="focusAlertItem(${rawIdx})">
+                        <div class="alert-card-top">
+                            <span class="alert-part-no" title="${escapeHtml(partNo)}">${escapeHtml(partNo || '—')}</span>
+                            <span class="pill ${isCritical ? 'pill-danger' : 'pill-amber'}">${escapeHtml(statusText)}</span>
+                        </div>
+                        <div class="alert-part-name" title="${escapeHtml(partName)}">${escapeHtml(partName || '—')}</div>
+                        <div class="alert-metrics">
+                            ${metrics.length > 0 ? metrics.join('') : `<span>點擊檢視完整庫存明細</span>`}
+                        </div>
+                        <div class="alert-bar-track">
+                            <div class="alert-bar-fill" style="width:${barWidth}; background:${barColor};"></div>
+                        </div>
+                        <div class="alert-card-foot">
+                            <span style="font-size:0.72rem; color:var(--muted);">${isSelected ? '已鎖定檢視（再點取消）' : '點擊鎖定此筆明細'}</span>
+                            <button type="button" class="row-copy-btn" onclick="copyRawRowToLine(${rawIdx}, event)">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                複製 LINE
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            container.innerHTML = `<div class="alert-cards-grid">${cardsHtml}</div>`;
+        }
+
+        function toggleAllAlerts() {
+            showAllAlerts = !showAllAlerts;
+            renderAlertCards();
+        }
+
+        function focusAlertItem(rawIdx) {
+            const colMap = detectColumns(currentHeaders);
+            if (selectedAlertIdx === rawIdx) {
+                selectedAlertIdx = null;
+                document.getElementById('search-input').value = '';
+            } else {
+                selectedAlertIdx = rawIdx;
+                const row = currentData[rawIdx];
+                const keyword = (colMap.partNo !== -1 && cleanCell(row[colMap.partNo]))
+                    ? cleanCell(row[colMap.partNo])
+                    : (colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[0]));
+                document.getElementById('search-input').value = keyword;
+                currentStatusFilter = 'ALL';
+                syncFilterChipUI();
+            }
+            renderAlertCards();
+            filterTable();
+        }
+
+        function syncFilterChipUI() {
+            document.querySelectorAll('#status-filter-row .f-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.status === currentStatusFilter);
+            });
+        }
+
+        function setStatusFilter(status) {
+            currentStatusFilter = status;
+            selectedAlertIdx = null;
+            syncFilterChipUI();
+            renderAlertCards();
+            filterTable();
+        }
+
+        function resetFilters() {
+            currentStatusFilter = 'ALL';
+            selectedAlertIdx = null;
+            document.getElementById('search-input').value = '';
+            syncFilterChipUI();
+            renderAlertCards();
+            filterTable();
+        }
+
+        function formatNowTime() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function buildSingleLineMessage(row) {
+            const colMap = detectColumns(currentHeaders);
+            const statusText = getRowStatusText(row, colMap);
+            const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : '';
+            const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : '';
+            const location = colMap.location !== -1 ? cleanCell(row[colMap.location]) : '';
+
+            const lines = [];
+            lines.push(`【尚鵬汽車｜零件缺料／庫存通知】`);
+            lines.push(`缺貨狀況：${statusText}`);
+            if (partNo) lines.push(`料號：${partNo}`);
+            if (partName) lines.push(`零件名稱：${partName}`);
+            if (location) lines.push(`儲位：${location}`);
+
+            // 自動帶出表內所有庫存、預估值、安全水位、建議採購／缺口與重要數值欄位
+            const usedIdx = new Set([colMap.partNo, colMap.partName, colMap.location, colMap.status]);
+            const priorityIndices = [colMap.stock, colMap.forecast, colMap.safety, colMap.orderQty].filter(i => i !== -1);
+
+            priorityIndices.forEach(idx => {
+                if (!usedIdx.has(idx)) {
+                    const val = cleanCell(row[idx]);
+                    if (val !== '') {
+                        lines.push(`${cleanCell(currentHeaders[idx])}：${val}`);
+                        usedIdx.add(idx);
+                    }
+                }
+            });
+
+            // 補收其餘有意義的預估／銷量／天數／缺口／備註等欄位（跳過 NO. 序號）
+            const extraKeywords = ['預估', '預測', '銷量', '消耗', '用量', '庫存', '安全', '建議', '採購', '叫貨', '補貨', '缺口', '天數', '呆滯', '金額', '單價', '備註', '說明'];
+            currentHeaders.forEach((h, idx) => {
+                if (usedIdx.has(idx)) return;
+                const headerName = cleanCell(h);
+                const val = cleanCell(row[idx]);
+                if (!headerName || !val || headerName.toUpperCase() === 'NO.' || headerName === '項次') return;
+                if (extraKeywords.some(k => headerName.includes(k))) {
+                    lines.push(`${headerName}：${val}`);
+                    usedIdx.add(idx);
+                }
+            });
+
+            lines.push(`來源：${tabNames[currentTabId] || currentTabId}（${formatNowTime()}）`);
+            return lines.join('\n');
+        }
+
+        function buildBatchLineMessage(title, rows) {
+            const colMap = detectColumns(currentHeaders);
+            const lines = [];
+            lines.push(`【尚鵬汽車｜${title}】`);
+            lines.push(`來源分頁：${tabNames[currentTabId] || currentTabId}`);
+            lines.push(`統計時間：${formatNowTime()}｜共 ${rows.length} 項`);
+            lines.push(`——————————————`);
+
+            rows.forEach((row, idx) => {
+                const statusText = getRowStatusText(row, colMap);
+                const partNo = colMap.partNo !== -1 ? cleanCell(row[colMap.partNo]) : cleanCell(row[0] || '');
+                const partName = colMap.partName !== -1 ? cleanCell(row[colMap.partName]) : cleanCell(row[1] || '');
+                const loc = colMap.location !== -1 ? cleanCell(row[colMap.location]) : '';
+
+                lines.push(`${idx + 1}. [${statusText}] ${partNo}${partName ? ' ' + partName : ''}${loc ? '（儲位:' + loc + '）' : ''}`);
+
+                const details = [];
+                const pushDetail = (colIdx) => {
+                    if (colIdx !== -1 && cleanCell(row[colIdx]) !== '') {
+                        details.push(`${cleanCell(currentHeaders[colIdx])} ${cleanCell(row[colIdx])}`);
+                    }
+                };
+                pushDetail(colMap.stock);
+                pushDetail(colMap.forecast);
+                pushDetail(colMap.safety);
+                pushDetail(colMap.orderQty);
+
+                // 若上述關鍵欄位少於 2 個，自動補抓其他預估／銷量／缺口／天數欄位
+                if (details.length < 2) {
+                    const extraKeywords = ['預估', '銷量', '庫存', '建議', '採購', '叫貨', '缺口', '天數'];
+                    const picked = new Set([colMap.partNo, colMap.partName, colMap.location, colMap.status, colMap.stock, colMap.forecast, colMap.safety, colMap.orderQty]);
+                    currentHeaders.forEach((h, hIdx) => {
+                        if (picked.has(hIdx) || details.length >= 4) return;
+                        const hn = cleanCell(h);
+                        const val = cleanCell(row[hIdx]);
+                        if (hn && val && extraKeywords.some(k => hn.includes(k))) {
+                            details.push(`${hn} ${val}`);
+                            picked.add(hIdx);
+                        }
+                    });
+                }
+
+                if (details.length > 0) {
+                    lines.push(`   ▸ ${details.join('｜')}`);
+                }
+            });
+
+            lines.push(`——————————————`);
+            lines.push(`請同事協助確認庫存並安排叫貨，謝謝！`);
+            return lines.join('\n');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg);
+                } catch (e) {
+                    showToast('複製失敗，請手動選取內容複製');
+                }
+                document.body.removeChild(ta);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function copyRowToLine(filteredIdx, event) {
+            if (event) event.stopPropagation();
+            const row = currentFilteredRows[filteredIdx];
+            if (!row) return;
+            const msg = buildSingleLineMessage(row);
+            copyTextToClipboard(msg, '已複製單筆 LINE 通知訊息，可直接貼上發送');
+        }
+
+        function copyRawRowToLine(rawIdx, event) {
+            if (event) event.stopPropagation();
+            const row = currentData[rawIdx];
+            if (!row) return;
+            const msg = buildSingleLineMessage(row);
+            copyTextToClipboard(msg, '已複製此缺料項目 LINE 訊息，可直接貼上發送');
+        }
+
+        function copyShortageSummaryToLine() {
+            const criticalRows = currentData.filter(r => getRowStatus(r) === 'CRITICAL');
+            const restockRows = currentData.filter(r => getRowStatus(r) === 'RESTOCK');
+            const shortageRows = [...criticalRows, ...restockRows];
+
+            if (shortageRows.length === 0) {
+                showToast('目前沒有缺料或建議備貨項目可複製');
+                return;
+            }
+
+            const msg = buildBatchLineMessage('即時缺料與補貨通報', shortageRows);
+            copyTextToClipboard(msg, `已複製 ${shortageRows.length} 筆缺料／備貨 LINE 通報（嚴重缺料 ${criticalRows.length} 項）`);
+        }
+
+        function copyFilteredToLine() {
+            if (!currentFilteredRows || currentFilteredRows.length === 0) {
+                showToast('目前篩選清單內無資料可複製');
+                return;
+            }
+            const labelMap = {
+                ALL: '零件庫存診斷清單',
+                CRITICAL: '嚴重缺料清單',
+                RESTOCK: '建議備貨清單',
+                STAGNANT: '呆滯風險清單',
+                NORMAL: '庫存正常清單'
+            };
+            const msg = buildBatchLineMessage(labelMap[currentStatusFilter] || '篩選清單', currentFilteredRows);
+            copyTextToClipboard(msg, `已複製目前篩選的 ${currentFilteredRows.length} 筆 LINE 訊息`);
+        }
+
         async function fetchAndRenderCSV(tabId) {
+            currentTabId = tabId;
+            currentStatusFilter = 'ALL';
+            selectedAlertIdx = null;
+            showAllAlerts = false;
+            syncFilterChipUI();
+
             const tableHeaders = document.getElementById('table-headers');
             const tableBody = document.getElementById('table-body');
             tableBody.innerHTML = '<tr><td colspan="15" class="loading-spinner">🔄 正在連線讀取雲端數據，請稍候...</td></tr>';
@@ -340,6 +1708,11 @@
                 const data = parseCSV(csvText);
 
                 if (!data || data.length === 0) {
+                    currentHeaders = [];
+                    currentData = [];
+                    currentFilteredRows = [];
+                    updateSummaryAndChips();
+                    renderAlertCards();
                     tableBody.innerHTML = '<tr><td colspan="15" style="text-align:center; padding:30px;">⚠️ 無數據資料</td></tr>';
                     return;
                 }
@@ -355,53 +1728,74 @@
                 }
 
                 const headers = data[headerRowIdx];
-                tableHeaders.innerHTML = headers.map(h => `<th>${h}</th>`).join('');
+                currentHeaders = headers;
+                tableHeaders.innerHTML = headers.map(h => `<th>${escapeHtml(cleanCell(h))}</th>`).join('') + `<th style="text-align:center;">LINE 通知</th>`;
 
                 const rows = data.slice(headerRowIdx + 1).filter(row => row.some(cell => cell !== ''));
                 currentData = rows;
+                currentFilteredRows = rows;
+
+                updateSummaryAndChips();
+                renderAlertCards();
                 renderRows(rows);
 
                 document.getElementById('row-count-display').innerText = `共 ${rows.length} 筆資料`;
 
             } catch (error) {
                 console.error("Error loading CSV:", error);
-                tableBody.innerHTML = '<tr><td colspan="15" style="text-align:center; color:#dc2626; padding:30px;">❌ 雲端數據讀取失敗，請確認網路連線或試算表發布狀態。</td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="15" style="text-align:center; color:#f87171; padding:30px;">❌ 雲端數據讀取失敗，請確認網路連線或試算表發布狀態。</td></tr>';
             }
         }
 
         function renderRows(rows) {
             const tableBody = document.getElementById('table-body');
-            let alertCount = 0;
-            let stagnantCount = 0;
+            currentFilteredRows = rows;
 
-            let html = rows.map(row => {
+            if (!rows || rows.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="${currentHeaders.length + 1 || 15}" style="text-align:center; color:var(--muted); padding:34px;">無符合篩選條件的零件資料</td></tr>`;
+                return;
+            }
+
+            let html = rows.map((row, filteredIdx) => {
+                const status = getRowStatus(row);
+                const rowClass = status === 'CRITICAL'
+                    ? 'row-critical'
+                    : (status === 'RESTOCK' ? 'row-restock' : (status === 'STAGNANT' ? 'row-stagnant' : ''));
+
                 let cellsHtml = row.map(cell => {
-                    let formatted = cell.replace(/^"|"$/g, '');
-                    
+                    let formatted = cleanCell(cell);
+                    let safeText = escapeHtml(formatted);
+
                     if (formatted.includes("嚴重缺料")) {
-                        alertCount++;
-                        return `<td><span class="badge badge-red">🚨 ${formatted}</span></td>`;
+                        return `<td><span class="badge badge-red">🚨 ${safeText}</span></td>`;
                     } else if (formatted.includes("建議備貨")) {
-                        return `<td><span class="badge badge-yellow">⚠️ ${formatted}</span></td>`;
+                        return `<td><span class="badge badge-yellow">⚠️ ${safeText}</span></td>`;
                     } else if (formatted.includes("庫存正常") || formatted.includes("已達成") || formatted.includes("週轉正常")) {
-                        return `<td><span class="badge badge-green">✅ ${formatted}</span></td>`;
+                        return `<td><span class="badge badge-green">✅ ${safeText}</span></td>`;
                     } else if (formatted.includes("呆滯風險")) {
-                        stagnantCount++;
-                        return `<td><span class="badge badge-purple">🧊 ${formatted}</span></td>`;
+                        return `<td><span class="badge badge-purple">🧊 ${safeText}</span></td>`;
                     } else if (formatted.includes("未達成")) {
-                        return `<td><span class="badge badge-red">❌ ${formatted}</span></td>`;
+                        return `<td><span class="badge badge-red">❌ ${safeText}</span></td>`;
                     }
-                    
-                    return `<td>${formatted}</td>`;
+
+                    return `<td>${safeText}</td>`;
                 }).join('');
 
-                return `<tr>${cellsHtml}</tr>`;
+                cellsHtml += `
+                    <td style="text-align:center;">
+                        <button type="button" class="row-copy-btn" onclick="copyRowToLine(${filteredIdx}, event)">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            複製
+                        </button>
+                    </td>`;
+
+                return `<tr class="${rowClass}">${cellsHtml}</tr>`;
             }).join('');
 
             tableBody.innerHTML = html;
-
-            if (alertCount > 0) document.getElementById('kpi-alert-count').innerText = `${alertCount} 項`;
-            if (stagnantCount > 0) document.getElementById('kpi-stagnant-count').innerText = `${stagnantCount} 項`;
         }
 
         function switchTab(tabId, btn) {
@@ -412,10 +1806,18 @@
         }
 
         function filterTable() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const filteredRows = currentData.filter(row => row.some(cell => cell.toLowerCase().includes(query)));
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const filteredRows = currentData.filter(row => {
+                const matchStatus = currentStatusFilter === 'ALL' || getRowStatus(row) === currentStatusFilter;
+                const matchQuery = !query || row.some(cell => cell.toLowerCase().includes(query));
+                return matchStatus && matchQuery;
+            });
+
             renderRows(filteredRows);
-            document.getElementById('row-count-display').innerText = `搜尋結果：${filteredRows.length} 筆`;
+            document.getElementById('row-count-display').innerText =
+                (currentStatusFilter === 'ALL' && !query)
+                    ? `共 ${filteredRows.length} 筆資料`
+                    : `篩選結果：${filteredRows.length} / ${currentData.length} 筆`;
         }
 
         fetchAndRenderCSV('dash');
